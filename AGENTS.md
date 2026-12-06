@@ -2,7 +2,7 @@
 
 ## Before changing code
 
-- Read `docs/rules/git-workflow.md` for every change. Work on a branch off an up-to-date `main`, and hand every change to the owner as a pushed pull request instead of merging it.
+- Read `docs/rules/git-workflow.md` for every change. Work on a branch off an up-to-date `main`, keep commits local, and publish nothing until the owner explicitly approves the push.
 - Read `docs/rules/architecture.md` for every code change.
 - Read `docs/rules/backend.md` before changing `apps/api`.
 - Read `docs/rules/frontend.md` before changing `apps/platform`.
@@ -26,4 +26,4 @@
 - Run the `build` and `typecheck` scripts for every affected workspace project.
 - Check every modified area against its applicable rules.
 - For documentation changes, verify that each new decision records something actually decided and that no rule contradicts the current code or another rule.
-- Push the branch and report the pull request URL as described in `docs/rules/git-workflow.md`. Do not merge.
+- Ask for permission to push before publishing the branch, then push and report the pull request URL as described in `docs/rules/git-workflow.md`. Do not merge.

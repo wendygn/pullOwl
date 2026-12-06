@@ -26,9 +26,16 @@ Use `<type>/<kebab-case-slug>`, where `<type>` is one of `feat`, `fix`, `refacto
 - Never commit directly to `main`, never push to `main`, and never force-push a branch that is already pushed.
 - Keep the branch checked out until the pull request is merged.
 
+## Permission to push
+
+- Keep work local until the owner explicitly approves publishing it. A commit on a local branch is finished work; a push is not.
+- Ask for approval once the branch is ready, then wait. Only an explicit instruction to push, or an explicit approval of the proposed push, grants it. Silence, a general "looks good", or an earlier approval for a different branch does not.
+- Without approval, do not run `git push`, open a pull request, or otherwise publish the branch or any of its commits.
+
 ## Before finishing
 
 - Run the checks listed in `AGENTS.md`.
+- Ask the owner for permission to push, following "Permission to push" above. Stop there when approval is not given.
 - Push the branch: `git push -u origin <branch>`.
 - Open a pull request targeting `main` and report its URL in the final message. The GitHub CLI is not installed here, so push the branch and give the owner this link with `<branch>` filled in:
 
