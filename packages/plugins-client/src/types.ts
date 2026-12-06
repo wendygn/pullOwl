@@ -8,6 +8,12 @@ export type HarnessModel = {
   client: "openai" | "anthropic";
   context: ModelContextLimits;
   reasoningEffort?: ReasoningEffort;
+  /** Points the client at an OpenAI- or Anthropic-compatible gateway instead of the vendor API. */
+  baseUrl?: string;
+  /** OpenAI only. "responses" uses the Responses API, "chat" uses chat completions. */
+  api?: "responses" | "chat";
+  /** Environment variable holding this model's API key. */
+  apiKeyEnv?: string;
 };
 
 export type HarnessConfig = {

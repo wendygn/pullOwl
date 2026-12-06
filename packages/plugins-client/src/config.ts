@@ -1,5 +1,6 @@
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
-import { dirname, extname, resolve } from "node:path";
+import { dirname, extname, isAbsolute, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { loadPlugins } from "./plugins.js";
 import type { HarnessConfig, LoadedHarnessConfig } from "./types.js";
@@ -9,9 +10,9 @@ export function defineHarnessConfig(config: HarnessConfig): HarnessConfig {
 }
 
 export async function loadHarnessConfig(
-  configPath = "harness.config.ts",
+  configPath = process.env.HARNESS_CONFIG_PATH ?? "harness.config.ts",
 ): Promise<LoadedHarnessConfig> {
-  const absoluteConfigPath = resolve(configPath);
+  const absoluteConfigPath = findConfigPath(configPath);
   const configModule = (await import(pathToFileURL(absoluteConfigPath).href)) as {
     default?: HarnessConfig;
   };
@@ -36,4 +37,36 @@ export async function loadHarnessConfig(
   ]);
 
   return { config, instructions, tools };
+}
+
+/**
+ * Workers run from their own package directory, so the harness config is searched upwards
+ * instead of being resolved against the current working directory only.
+ */
+function findConfigPath(configPath: string) {
+  const direct = resolve(configPath);
+
+  if (existsSync(direct)) return direct;
+
+  if (isAbsolute(configPath) || configPath.includes("/")) {
+    throw new Error(`Cannot find the harness config at ${direct}.`);
+  }
+
+  let directory = process.cwd();
+
+  while (true) {
+    const candidate = join(directory, configPath);
+
+    if (existsSync(candidate)) return candidate;
+
+    const parent = dirname(directory);
+
+    if (parent === directory) {
+      throw new Error(
+        `Cannot find ${configPath} from ${process.cwd()}. Run from the repository or set HARNESS_CONFIG_PATH.`,
+      );
+    }
+
+    directory = parent;
+  }
 }

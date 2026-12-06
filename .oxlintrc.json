@@ -12,6 +12,8 @@
     "correctness": "error"
   },
   "rules": {
+    "no-nested-ternary": "error",
+    "pull-owl/no-conditional-spread": "error",
     "pull-owl/padding-line-between-statements": [
       "error",
       { "blankLine": "always", "prev": "*", "next": "if" },

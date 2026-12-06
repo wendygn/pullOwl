@@ -8,4 +8,5 @@ export type RunAgentOptions = {
   tools?: AgentOptions["tools"];
   memory?: AgentOptions["memory"];
   session?: MemoryScope;
+  maxTurns?: number;
 };

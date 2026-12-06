@@ -1,0 +1,45 @@
+import { integer, jsonb, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+
+export type ReviewStatus = "queued" | "running" | "succeeded" | "failed";
+
+export type ReviewVerdict = "approve" | "needs_changes";
+
+export type ReviewSeverity = "blocker" | "fix" | "nit";
+
+export type ReviewCategory = "correctness" | "security" | "performance" | "maintainability" | "rules";
+
+export type ReviewFinding = {
+  file: string;
+  /** Null when the finding is about the change as a whole, not a single line. */
+  line: number | null;
+  severity: ReviewSeverity;
+  category: ReviewCategory;
+  title: string;
+  body: string;
+  suggestion?: string | undefined;
+};
+
+export type SkippedFile = {
+  path: string;
+  reason: string;
+};
+
+export const reviews = pgTable("reviews", {
+  id: uuid().primaryKey().defaultRandom(),
+  userId: text("user_id").notNull(),
+  prUrl: text("pr_url").notNull(),
+  owner: text().notNull(),
+  repo: text().notNull(),
+  pullNumber: integer("pull_number").notNull(),
+  status: text().$type<ReviewStatus>().notNull().default("queued"),
+  headSha: text("head_sha"),
+  verdict: text().$type<ReviewVerdict>(),
+  summary: text(),
+  findings: jsonb().$type<ReviewFinding[]>().notNull().default([]),
+  skippedFiles: jsonb("skipped_files").$type<SkippedFile[]>().notNull().default([]),
+  error: text(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  completedAt: timestamp("completed_at", { withTimezone: true }),
+});
+
+export type Review = typeof reviews.$inferSelect;

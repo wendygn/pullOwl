@@ -14,6 +14,9 @@ function Home() {
         <Link className={buttonVariants({ variant: "outline" })} to="/signup">
           Sign up
         </Link>
+        <Link className={buttonVariants({ variant: "ghost" })} to="/reviews">
+          Reviews
+        </Link>
       </div>
     </main>
   );

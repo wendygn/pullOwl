@@ -4,6 +4,7 @@ import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { z } from "zod";
 import { authRouter } from "./modules/auth/router.js";
+import { reviewsRouter } from "./modules/reviews/router.js";
 
 const app = new Hono();
 
@@ -17,6 +18,7 @@ app.use(
   }),
 );
 app.route("/api/auth", authRouter);
+app.route("/api/reviews", reviewsRouter);
 
 app.get("/", (c) => c.json({ message: "Hello from Hono" }));
 
