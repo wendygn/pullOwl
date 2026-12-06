@@ -1,4 +1,5 @@
-import type { AgentOptions, AgentPrompt, MemoryScope } from "@anvia/core";
+import type { AgentOptions, AgentOutcome, AgentPrompt, MemoryScope } from "@anvia/core";
+import type { ReviewFinding, SkippedFile } from "@pull-owl/db";
 
 export type RunAgentOptions = {
   prompt: AgentPrompt;
@@ -9,4 +10,40 @@ export type RunAgentOptions = {
   memory?: AgentOptions["memory"];
   session?: MemoryScope;
   maxTurns?: number;
+};
+
+export type PullRequestRef = {
+  owner: string;
+  repo: string;
+  pullNumber: number;
+};
+
+export type SubmittedReview = {
+  summary: string;
+  verdict: "approve" | "needs_changes";
+  findings: ReviewFinding[];
+  skippedFiles: SkippedFile[];
+};
+
+export type ReviewedDiff = {
+  diff: string;
+  includedFiles: string[];
+  skippedFiles: SkippedFile[];
+};
+
+export type ReviewPullRequestInput = {
+  ref: PullRequestRef;
+  prUrl: string;
+  headSha: string;
+  diff: string;
+  repoDirectory: string;
+};
+
+export type ReviewRun = {
+  review: SubmittedReview;
+  includedFiles: string[];
+  /** Files the diff budget dropped, plus the ones the reviewer said it did not read. */
+  skippedFiles: SkippedFile[];
+  /** The finished agent run, kept so a caller can inspect turns, messages, and usage. */
+  outcome: AgentOutcome;
 };

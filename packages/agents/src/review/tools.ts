@@ -3,21 +3,14 @@ import { readFile } from "node:fs/promises";
 import { resolve, sep } from "node:path";
 import { promisify } from "node:util";
 import { createTool } from "@anvia/core";
-import type { ReviewFinding, SkippedFile } from "@pull-owl/db";
 import { z } from "zod";
+import type { SubmittedReview } from "../types.js";
 
 const run = promisify(execFile);
 
 const maxBuffer = 8 * 1024 * 1024;
 const grepOutputLines = 80;
 const gitLsFilesLimit = 300;
-
-export type SubmittedReview = {
-  summary: string;
-  verdict: "approve" | "needs_changes";
-  findings: ReviewFinding[];
-  skippedFiles: SkippedFile[];
-};
 
 const severitySchema = z.enum(["blocker", "fix", "nit"]);
 const categorySchema = z.enum([
@@ -29,7 +22,7 @@ const categorySchema = z.enum([
 ]);
 
 /**
- * Tools are built per review because every file tool reads from this review's checkout.
+ * Tools are built per review because every file tool reads from that review's checkout.
  * A shared plugin cannot know which checkout the current job owns.
  */
 export function createReviewTools(input: {

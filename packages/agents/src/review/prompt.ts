@@ -1,5 +1,5 @@
 import type { SkippedFile } from "@pull-owl/db";
-import type { PullRequestRef } from "./github.js";
+import type { PullRequestRef } from "../types.js";
 
 export function buildReviewPrompt(input: {
   ref: PullRequestRef;

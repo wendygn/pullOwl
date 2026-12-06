@@ -11,7 +11,9 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/review/diff.test.ts src/evals/fixture.test.ts",
+    "eval": "tsx --env-file-if-exists=../../.env src/evals/run.ts"
   },
   "dependencies": {
     "@anvia/anthropic": "^1.4.4",
@@ -26,6 +28,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
 }

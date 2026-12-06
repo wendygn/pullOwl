@@ -1,0 +1,15 @@
+diff --git a/src/reviews/store.ts b/src/reviews/store.ts
+index 4a6eb2e..acb743b 100644
+--- a/src/reviews/store.ts
++++ b/src/reviews/store.ts
+@@ -1,8 +1,8 @@
+-import { findReviewForUser, listReviewsForUser } from "../db.js";
++import { findReview, listReviewsForUser } from "../db.js";
+ import type { Review } from "../db.js";
+ 
+ export function getReview(reviewId: string, userId: string) {
+-  return findReviewForUser(reviewId, userId);
++  return findReview(reviewId);
+ }
+ 
+ export function listReviews(userId: string) {

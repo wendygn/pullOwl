@@ -1,0 +1,14 @@
+diff --git a/src/db.ts b/src/db.ts
+index 75d46a5..e2bdfba 100644
+--- a/src/db.ts
++++ b/src/db.ts
+@@ -36,3 +36,9 @@ export async function listReviewsForUser(userId: string) {
+     order by created_at desc
+   `;
+ }
++
++export async function searchReviewsForUser(userId: string, verdict: string) {
++  return client.unsafe(
++    `select id from reviews where user_id = '${userId}' and verdict = '${verdict}'`,
++  );
++}
