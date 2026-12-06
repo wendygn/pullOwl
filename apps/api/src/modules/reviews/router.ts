@@ -1,0 +1,49 @@
+import { zValidator } from "@hono/zod-validator";
+import { Hono } from "hono";
+import { getSessionUser } from "../auth/session.js";
+import { createReview, getReview, listReviews } from "./service.js";
+import { createReviewSchema, reviewIdSchema } from "./schema.js";
+
+export const reviewsRouter = new Hono();
+
+reviewsRouter.post("/", zValidator("json", createReviewSchema), async (c) => {
+  const user = await getSessionUser(c);
+
+  if (!user) {
+    return c.json({ error: "Sign in to review a pull request." }, 401);
+  }
+
+  try {
+    const review = await createReview({ userId: user.id, prUrl: c.req.valid("json").prUrl });
+
+    return c.json(review, 201);
+  } catch (error) {
+    return c.json({ error: error instanceof Error ? error.message : String(error) }, 500);
+  }
+});
+
+reviewsRouter.get("/", async (c) => {
+  const user = await getSessionUser(c);
+
+  if (!user) {
+    return c.json({ error: "Sign in to see your reviews." }, 401);
+  }
+
+  return c.json(await listReviews(user.id));
+});
+
+reviewsRouter.get("/:id", zValidator("param", reviewIdSchema), async (c) => {
+  const user = await getSessionUser(c);
+
+  if (!user) {
+    return c.json({ error: "Sign in to see this review." }, 401);
+  }
+
+  const review = await getReview(user.id, c.req.valid("param").id);
+
+  if (!review) {
+    return c.json({ error: "Review not found." }, 404);
+  }
+
+  return c.json(review);
+});

@@ -8,3 +8,4 @@
 - Let the current code and these rules agree. Update the relevant rule in the same change when a convention intentionally changes.
 - Write comments to explain why code behaves as it does. Remove comments that merely restate the implementation.
 - Keep one blank line between an `if` statement and adjacent statements.
+- Do not nest ternaries or use conditional expressions directly as spread arguments.

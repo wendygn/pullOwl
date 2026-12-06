@@ -14,6 +14,8 @@
     "@hono/zod-validator": "^0.9.1",
     "@pull-owl/db": "workspace:*",
     "better-auth": "^1.7.29",
+    "bullmq": "^6.7.12",
+    "drizzle-orm": "^0.45.4",
     "hono": "^4.13.23",
     "zod": "^4.6.7"
   },

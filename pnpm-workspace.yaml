@@ -5,3 +5,5 @@ packages:
 
 allowBuilds:
   esbuild: true
+  # Optional native speedup for BullMQ's serializer; the pure-JS path is used instead.
+  msgpackr-extract: false

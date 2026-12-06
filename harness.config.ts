@@ -2,21 +2,16 @@ import { defineHarnessConfig } from "@pull-owl/plugins-client";
 
 export default defineHarnessConfig({
   promptPath: "./prompt.md",
-  defaultModel: "gpt-5.6",
+  defaultModel: "deepseek/deepseek-v4.1-flash-1017",
   models: {
-    "gpt-5.6": {
+    "deepseek/deepseek-v4.1-flash-1017": {
       client: "openai",
+      api: "chat",
+      baseUrl: "https://openrouter.ai/api/v1",
+      apiKeyEnv: "OPENROUTER_API_KEY",
       context: {
-        contextWindow: 1_000_000,
-        maxOutputTokens: 128_000,
-      },
-      reasoningEffort: "medium",
-    },
-    "claude-opus-5": {
-      client: "anthropic",
-      context: {
-        contextWindow: 1_000_000,
-        maxOutputTokens: 128_000,
+        contextWindow: 1_048_576,
+        maxOutputTokens: 32_000,
       },
       reasoningEffort: "medium",
     },

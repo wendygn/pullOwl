@@ -24,6 +24,7 @@ export function AuthForm({ mode }: AuthFormProps) {
   const [password, setPassword] = useState("");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const actionLabel = isSignUp ? "Create account" : "Sign in";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -108,7 +109,7 @@ export function AuthForm({ mode }: AuthFormProps) {
               </p>
             )}
             <Button className="h-11 w-full" disabled={pending} type="submit">
-              {pending ? "Please wait..." : isSignUp ? "Create account" : "Sign in"}
+              {pending ? "Please wait..." : actionLabel}
             </Button>
           </form>
           <p className="mt-4 text-center text-sm text-muted-foreground">
