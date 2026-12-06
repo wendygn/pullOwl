@@ -28,6 +28,26 @@ The development services load environment variables from the root `.env` file.
 The review agent itself is configured in `harness.config.ts` (model and provider) and `prompt.md`
 (review instructions).
 
+### Evaluating the reviewer
+
+The review agent lives in `packages/agents`. Its cases, fixtures, and gates live beside it under
+`src/evals/`:
+
+```sh
+pnpm --filter @pull-owl/agents eval              # every suite, three trials per case
+pnpm --filter @pull-owl/agents eval --suite=floor
+pnpm --filter @pull-owl/agents eval --case=ownership-check-removed --trials=1
+```
+
+The suite spends model tokens. A run writes a baseline to `src/evals/baselines/` and compares
+against the committed one, so a result you trust should be committed; see
+`docs/decision/0004-evaluate-the-reviewer-with-planted-defects.md` for what the suites mean.
+Fast checks that need no model:
+
+```sh
+pnpm --filter @pull-owl/agents test
+```
+
 ### Environment
 
 | Variable | Used by | Purpose |

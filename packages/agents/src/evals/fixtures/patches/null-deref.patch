@@ -1,0 +1,14 @@
+diff --git a/src/reviews/service.ts b/src/reviews/service.ts
+index 994ea7f..1d7cc4b 100644
+--- a/src/reviews/service.ts
++++ b/src/reviews/service.ts
+@@ -9,3 +9,9 @@ export async function readReview(input: { reviewId: string; userId: string }) {
+ export async function readReviews(userId: string) {
+   return listReviews(userId);
+ }
++
++export async function readVerdict(input: { reviewId: string; userId: string }) {
++  const review = await readReview(input);
++
++  return review.verdict;
++}

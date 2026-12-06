@@ -1,0 +1,25 @@
+diff --git a/src/reviews/router.ts b/src/reviews/router.ts
+index 23c46d0..5b8b553 100644
+--- a/src/reviews/router.ts
++++ b/src/reviews/router.ts
+@@ -1,5 +1,8 @@
++import postgres from "postgres";
+ import { readReview, readReviews } from "./service.js";
+ 
++const client = postgres(process.env.DATABASE_URL ?? "postgresql://localhost/pullowl");
++
+ export async function handleReadReview(input: { reviewId: string; userId: string }) {
+   return readReview(input);
+ }
+@@ -7,3 +10,11 @@ export async function handleReadReview(input: { reviewId: string; userId: string
+ export async function handleListReviews(userId: string) {
+   return readReviews(userId);
+ }
++
++export async function handleCountReviews(userId: string) {
++  const [row] = await client<{ count: string }[]>`
++    select count(*) as "count" from reviews where user_id = ${userId}
++  `;
++
++  return Number(row?.count ?? 0);
++}
