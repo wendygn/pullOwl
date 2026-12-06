@@ -24,7 +24,8 @@ const selected = suiteNames.filter(
   (name) => requested === undefined || requested === "all" || requested === name,
 );
 const trials = args.trials ?? 3;
-const reporter = lens.evalReporter();
+/** Evaluation fixtures are synthetic code, so their payloads carry nothing private. */
+const reporter = lens.evalReporter({ includePayloads: true });
 
 await mkdir(baselineDirectory, { recursive: true });
 
