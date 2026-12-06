@@ -1,0 +1,29 @@
+{
+  "name": "@pull-owl/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "NODE_OPTIONS='--conditions=import' drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "NODE_OPTIONS='--conditions=import' drizzle-kit push"
+  },
+  "dependencies": {
+    "@anvia/memory-drizzle": "^1.2.1",
+    "drizzle-orm": "^0.45.4",
+    "postgres": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "drizzle-kit": "^0.31.11",
+    "typescript": "^7.0.2"
+  }
+}

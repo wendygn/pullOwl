@@ -1,0 +1,9 @@
+{
+  "name": "@pull-owl/oxlint-plugins",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@stylistic/eslint-plugin": "^6.0.1"
+  }
+}

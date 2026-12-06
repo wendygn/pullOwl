@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": [
+    "apps/platform/src/routeTree.gen.ts",
+    "packages/db/drizzle/**",
+    "packages/ui/src/components/ui/**",
+    "packages/ui/src/hooks/**"
+  ]
+}
