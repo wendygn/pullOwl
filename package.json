@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "dev": "pnpm --parallel --filter @pull-owl/api --filter @pull-owl/platform --filter @pull-owl/worker run dev",
     "lint": "oxlint",
     "format": "oxfmt"
   },

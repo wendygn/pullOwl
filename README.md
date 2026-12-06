@@ -17,13 +17,13 @@ Apply database migrations:
 pnpm --filter @pull-owl/db db:migrate
 ```
 
-Run the services in separate terminals:
+Run all services from the repository root:
 
 ```sh
-pnpm --filter @pull-owl/api dev
-pnpm --filter @pull-owl/platform dev
-pnpm --filter @pull-owl/worker dev
+pnpm dev
 ```
+
+The development services load environment variables from the root `.env` file.
 
 The review agent itself is configured in `harness.config.ts` (model and provider) and `prompt.md`
 (review instructions).
