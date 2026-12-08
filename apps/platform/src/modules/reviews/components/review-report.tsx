@@ -1,6 +1,5 @@
-import { Badge, Card, CardContent, CardHeader, CardTitle } from "@pull-owl/ui";
 import { useEffect, useState } from "react";
-import type { Review, ReviewFinding, ReviewSeverity } from "../types";
+import type { Review, ReviewFinding, ReviewSeverity, ReviewStatus } from "../types";
 
 const severityOrder: ReviewSeverity[] = ["blocker", "fix", "nit"];
 
@@ -10,41 +9,63 @@ const severityLabel: Record<ReviewSeverity, string> = {
   nit: "Nit",
 };
 
+const severityRail: Record<ReviewSeverity, string> = {
+  blocker: "border-l-blocker",
+  fix: "border-l-fix",
+  nit: "border-l-nit",
+};
+
 type ReviewReportProps = {
   review: Review;
 };
 
 export function ReviewReport({ review }: ReviewReportProps) {
-  const statusLabel = review.status === "succeeded" ? null : review.status;
-
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-3 text-base">
-          <span>{`${review.owner}/${review.repo}#${review.pullNumber}`}</span>
-          {review.verdict ? (
-            <Badge variant={review.verdict === "approve" ? "secondary" : "destructive"}>
-              {review.verdict === "approve" ? "Approve" : "Needs changes"}
-            </Badge>
-          ) : null}
-          {statusLabel ? <Badge variant="outline">{statusLabel}</Badge> : null}
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-6">
+    <article className="overflow-hidden rounded-xl border border-foreground/10 bg-card">
+      <header className="flex flex-wrap items-start justify-between gap-3 border-b border-foreground/10 px-5 py-4 sm:px-6">
+        <div>
+          <p className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
+            Pull request
+          </p>
+          <h2 className="mt-1.5 text-[16px] font-medium tracking-[-0.01em]">
+            <span className="font-mono text-[13px] text-muted-foreground">
+              {review.owner}/{review.repo}
+            </span>{" "}
+            #{review.pullNumber}
+          </h2>
+        </div>
+        <div className="flex items-center gap-2">
+          {review.verdict ? <VerdictChip verdict={review.verdict} /> : null}
+          {review.status === "succeeded" ? null : <StatusChip status={review.status} />}
+        </div>
+      </header>
+
+      <div className="space-y-7 px-5 py-5 sm:px-6 sm:py-6">
         {review.status === "queued" || review.status === "running" ? (
-          <p className="text-sm text-muted-foreground">
-            The reviewer is reading the pull request, <Elapsed since={review.createdAt} /> so far.
-            Most reviews finish in under a minute; a slow connection to GitHub makes them take
-            longer.
+          <p className="flex items-center gap-2.5 text-[14px] text-muted-foreground">
+            <span className="relative flex size-2" aria-hidden="true">
+              <span className="absolute inline-flex size-2 animate-ping rounded-full bg-primary/60" />
+              <span className="relative inline-flex size-2 rounded-full bg-primary" />
+            </span>
+            Reading the pull request, <Elapsed since={review.createdAt} /> so far. Most reviews
+            finish in under a minute.
           </p>
         ) : null}
 
-        {review.error ? <p className="text-sm text-destructive">{review.error}</p> : null}
+        {review.error ? (
+          <p className="rounded-lg bg-destructive/8 px-3 py-2.5 text-[13px] leading-5 text-destructive">
+            {review.error}
+          </p>
+        ) : null}
 
-        {review.summary ? <p className="text-sm">{review.summary}</p> : null}
+        {review.summary ? (
+          <p className="max-w-[68ch] text-[15px] leading-[1.65]">{review.summary}</p>
+        ) : null}
 
         {review.status === "succeeded" && review.findings.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No problems found in the reviewed files.</p>
+          <p className="text-[14px] text-muted-foreground">
+            No problems found in the reviewed files.
+          </p>
         ) : null}
 
         {severityOrder.map((severity) => {
@@ -53,13 +74,18 @@ export function ReviewReport({ review }: ReviewReportProps) {
           if (findings.length === 0) return null;
 
           return (
-            <section className="space-y-3" key={severity}>
-              <h3 className="text-sm font-semibold">
-                {severityLabel[severity]} ({findings.length})
+            <section key={severity}>
+              <h3 className="flex items-center gap-2 font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
+                {severityLabel[severity]}
+                <span aria-hidden="true">·</span>
+                <span>{findings.length}</span>
               </h3>
-              <ul className="space-y-3">
+              <ul className="mt-3 space-y-3">
                 {findings.map((finding) => (
-                  <FindingItem finding={finding} key={`${finding.file}:${finding.line}:${finding.title}`} />
+                  <FindingItem
+                    finding={finding}
+                    key={`${finding.file}:${finding.line}:${finding.title}`}
+                  />
                 ))}
               </ul>
             </section>
@@ -67,37 +93,79 @@ export function ReviewReport({ review }: ReviewReportProps) {
         })}
 
         {review.skippedFiles.length > 0 ? (
-          <section className="space-y-2">
-            <h3 className="text-sm font-semibold">Not reviewed ({review.skippedFiles.length})</h3>
-            <ul className="space-y-1 text-sm text-muted-foreground">
+          <section>
+            <h3 className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
+              Not reviewed · {review.skippedFiles.length}
+            </h3>
+            <ul className="mt-3 space-y-1.5 text-[13px] text-muted-foreground">
               {review.skippedFiles.map((file) => (
-                <li key={file.path}>
-                  <code>{file.path}</code> - {file.reason}
+                <li className="flex flex-wrap items-baseline gap-2" key={file.path}>
+                  <code className="font-mono text-[12px] text-foreground/80">{file.path}</code>
+                  <span aria-hidden="true">·</span>
+                  <span>{file.reason}</span>
                 </li>
               ))}
             </ul>
           </section>
         ) : null}
-      </CardContent>
-    </Card>
+      </div>
+    </article>
   );
 }
 
 function FindingItem({ finding }: { finding: ReviewFinding }) {
   return (
-    <li className="rounded-md border p-3">
-      <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-        <code>{finding.line === null ? finding.file : `${finding.file}:${finding.line}`}</code>
-        <Badge variant="outline">{finding.category}</Badge>
-      </div>
-      <p className="mt-2 text-sm font-medium">{finding.title}</p>
-      <p className="mt-1 text-sm text-muted-foreground">{finding.body}</p>
+    <li
+      className={`rounded-r-lg border-l-[3px] bg-muted/45 px-4 py-3.5 ${severityRail[finding.severity]}`}
+    >
+      <p className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-muted-foreground">
+        <span>{finding.line === null ? finding.file : `${finding.file}:${finding.line}`}</span>
+        <span aria-hidden="true">·</span>
+        <span>{finding.category}</span>
+      </p>
+      <p className="mt-1.5 text-[14px] font-medium tracking-[-0.005em]">{finding.title}</p>
+      <p className="mt-1.5 max-w-[72ch] text-[13.5px] leading-[1.6] text-muted-foreground">
+        {finding.body}
+      </p>
       {finding.suggestion ? (
-        <pre className="mt-2 overflow-x-auto rounded bg-muted p-2 text-xs">
+        <pre className="mt-3 overflow-x-auto rounded-md bg-background/70 p-3 font-mono text-[11.5px] leading-5 ring-1 ring-foreground/10">
           <code>{finding.suggestion}</code>
         </pre>
       ) : null}
     </li>
+  );
+}
+
+function VerdictChip({ verdict }: { verdict: Review["verdict"] }) {
+  const approve = verdict === "approve";
+
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-medium ${
+        approve ? "bg-approve/10 text-approve" : "bg-blocker/10 text-blocker"
+      }`}
+    >
+      <span
+        className={`size-1.5 rounded-full ${approve ? "bg-approve" : "bg-blocker"}`}
+        aria-hidden="true"
+      />
+      {approve ? "Approve" : "Needs changes"}
+    </span>
+  );
+}
+
+const statusLabel: Record<ReviewStatus, string> = {
+  queued: "Queued",
+  running: "Running",
+  succeeded: "Done",
+  failed: "Failed",
+};
+
+function StatusChip({ status }: { status: ReviewStatus }) {
+  return (
+    <span className="inline-flex items-center rounded-full border border-foreground/15 px-2.5 py-1 font-mono text-[11px] text-muted-foreground">
+      {statusLabel[status]}
+    </span>
   );
 }
 
