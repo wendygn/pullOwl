@@ -22,7 +22,7 @@ export async function processReview(reviewId: string) {
     await rm(repoDirectory, { recursive: true, force: true });
 
     const diff = await fetchPullRequestDiff(ref);
-    const headSha = await checkoutPullRequest(ref, repoDirectory);
+    const headSha = await checkoutPullRequest(ref, repoDirectory, diff);
     const run = await reviewPullRequest({
       ref,
       prUrl: review.prUrl,
