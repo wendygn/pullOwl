@@ -5,7 +5,7 @@ import { selectReviewedDiff } from "./diff.js";
 import { buildReviewPrompt } from "./prompt.js";
 import { createReviewTools } from "./tools.js";
 
-const maxTurns = 16;
+const maxTurns = 75;
 
 /**
  * Reviews one pull request from a diff and a checkout of that pull request.
