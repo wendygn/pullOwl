@@ -1,4 +1,5 @@
 import { Badge, Card, CardContent, CardHeader, CardTitle } from "@pull-owl/ui";
+import { useEffect, useState } from "react";
 import type { Review, ReviewFinding, ReviewSeverity } from "../types";
 
 const severityOrder: ReviewSeverity[] = ["blocker", "fix", "nit"];
@@ -32,7 +33,9 @@ export function ReviewReport({ review }: ReviewReportProps) {
       <CardContent className="space-y-6">
         {review.status === "queued" || review.status === "running" ? (
           <p className="text-sm text-muted-foreground">
-            The reviewer is reading the pull request. This usually takes a minute.
+            The reviewer is reading the pull request, <Elapsed since={review.createdAt} /> so far.
+            Most reviews finish in under a minute; a slow connection to GitHub makes them take
+            longer.
           </p>
         ) : null}
 
@@ -96,4 +99,27 @@ function FindingItem({ finding }: { finding: ReviewFinding }) {
       ) : null}
     </li>
   );
+}
+
+/** Ticks on its own because the page only polls the review every two seconds. */
+function Elapsed({ since }: { since: string }) {
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  return <>{formatDuration(now - new Date(since).getTime())}</>;
+}
+
+function formatDuration(milliseconds: number) {
+  const seconds = Math.max(0, Math.floor(milliseconds / 1000));
+
+  if (seconds < 60) return `${seconds}s`;
+
+  const minutes = Math.floor(seconds / 60);
+
+  return `${minutes}m ${String(seconds % 60).padStart(2, "0")}s`;
 }
