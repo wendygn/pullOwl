@@ -16,6 +16,8 @@ must say which changed files were not reviewed.
   `performance`, `maintainability`, `rules`), a file, and a line when the finding is about one
   line. The verdict is `approve` or `needs_changes`; any `blocker` forces `needs_changes`.
 - Every review is stored and listed, so a user can return to earlier reports.
+- A user can cancel a review that is queued or running. A cancelled review stops, keeps the
+  partial work out of the report, and is listed as cancelled.
 - When a pull request is too large for one review, the reviewed files are reported and the rest
   are listed as not reviewed with the reason. Nothing is dropped silently.
 - The reviewer reads the target repository's own documented conventions (`AGENTS.md` and the rule

@@ -1,3 +1,4 @@
+import type { AgentStream } from "@anvia/core";
 import type { SkippedFile } from "@pull-owl/db";
 import { runAgent } from "../core.js";
 import type { ReviewPullRequestInput, ReviewRun, SubmittedReview } from "../types.js";
@@ -15,7 +16,7 @@ const maxTurns = 75;
  * because both need network access to GitHub.
  */
 export async function reviewPullRequest(input: ReviewPullRequestInput): Promise<ReviewRun> {
-  const { ref, prUrl, headSha, diff, repoDirectory } = input;
+  const { ref, prUrl, headSha, diff, repoDirectory, signal } = input;
   const selected = selectReviewedDiff(diff);
   const captured: { review?: SubmittedReview } = {};
 
@@ -39,7 +40,7 @@ export async function reviewPullRequest(input: ReviewPullRequestInput): Promise<
     maxTurns,
   });
 
-  const outcome = await stream.result;
+  const outcome = await takeOutcome(stream, signal);
 
   if (!captured.review) {
     throw new Error("The reviewer finished without submitting a review.");
@@ -51,6 +52,27 @@ export async function reviewPullRequest(input: ReviewPullRequestInput): Promise<
     skippedFiles: mergeSkippedFiles(selected.skippedFiles, captured.review.skippedFiles),
     outcome,
   };
+}
+
+/**
+ * Reads the run to its end, and stops it when the caller gives up on the review. The stream only
+ * reacts to a cancelled run once it is consumed, so the abort listener is attached before the
+ * first read.
+ */
+async function takeOutcome(stream: AgentStream, signal?: AbortSignal) {
+  const cancel = () => stream.cancel("The review was cancelled.");
+
+  if (signal?.aborted) {
+    cancel();
+  } else {
+    signal?.addEventListener("abort", cancel, { once: true });
+  }
+
+  try {
+    return await stream.result;
+  } finally {
+    signal?.removeEventListener("abort", cancel);
+  }
 }
 
 /** Files the diff budget dropped stay skipped even when the reviewer forgets them. */

@@ -1,3 +1,4 @@
+import { Button } from "@pull-owl/ui";
 import { useEffect, useState } from "react";
 import type { Review, ReviewFinding, ReviewSeverity, ReviewStatus } from "../types";
 
@@ -17,9 +18,13 @@ const severityRail: Record<ReviewSeverity, string> = {
 
 type ReviewReportProps = {
   review: Review;
+  onCancel?: () => void;
+  canceling?: boolean;
 };
 
-export function ReviewReport({ review }: ReviewReportProps) {
+export function ReviewReport({ review, onCancel, canceling = false }: ReviewReportProps) {
+  const reviewIsRunning = review.status === "queued" || review.status === "running";
+
   return (
     <article className="overflow-hidden rounded-xl border border-foreground/10 bg-card">
       <header className="flex flex-wrap items-start justify-between gap-3 border-b border-foreground/10 px-5 py-4 sm:px-6">
@@ -37,11 +42,22 @@ export function ReviewReport({ review }: ReviewReportProps) {
         <div className="flex items-center gap-2">
           {review.verdict ? <VerdictChip verdict={review.verdict} /> : null}
           {review.status === "succeeded" ? null : <StatusChip status={review.status} />}
+          {reviewIsRunning && onCancel ? (
+            <Button
+              disabled={canceling}
+              onClick={onCancel}
+              size="sm"
+              type="button"
+              variant="outline"
+            >
+              {canceling ? "Canceling" : "Cancel"}
+            </Button>
+          ) : null}
         </div>
       </header>
 
       <div className="space-y-7 px-5 py-5 sm:px-6 sm:py-6">
-        {review.status === "queued" || review.status === "running" ? (
+        {reviewIsRunning ? (
           <p className="flex items-center gap-2.5 text-[14px] text-muted-foreground">
             <span className="relative flex size-2" aria-hidden="true">
               <span className="absolute inline-flex size-2 animate-ping rounded-full bg-primary/60" />
@@ -49,6 +65,12 @@ export function ReviewReport({ review }: ReviewReportProps) {
             </span>
             Reading the pull request, <Elapsed since={review.createdAt} /> so far. Most reviews
             finish in under a minute.
+          </p>
+        ) : null}
+
+        {review.status === "canceled" ? (
+          <p className="text-[14px] text-muted-foreground">
+            You canceled this review. Paste the pull request URL again to start a new one.
           </p>
         ) : null}
 
@@ -159,6 +181,7 @@ const statusLabel: Record<ReviewStatus, string> = {
   running: "Running",
   succeeded: "Done",
   failed: "Failed",
+  canceled: "Canceled",
 };
 
 function StatusChip({ status }: { status: ReviewStatus }) {
