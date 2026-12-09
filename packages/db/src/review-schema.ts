@@ -1,12 +1,17 @@
 import { integer, jsonb, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
 
-export type ReviewStatus = "queued" | "running" | "succeeded" | "failed";
+export type ReviewStatus = "queued" | "running" | "succeeded" | "failed" | "canceled";
 
 export type ReviewVerdict = "approve" | "needs_changes";
 
 export type ReviewSeverity = "blocker" | "fix" | "nit";
 
-export type ReviewCategory = "correctness" | "security" | "performance" | "maintainability" | "rules";
+export type ReviewCategory =
+  | "correctness"
+  | "security"
+  | "performance"
+  | "maintainability"
+  | "rules";
 
 export type ReviewFinding = {
   file: string;
@@ -31,6 +36,7 @@ export const reviews = pgTable("reviews", {
   owner: text().notNull(),
   repo: text().notNull(),
   pullNumber: integer("pull_number").notNull(),
+  /** The user can move a queued or running review to "canceled"; the worker reads this column to stop. */
   status: text().$type<ReviewStatus>().notNull().default("queued"),
   headSha: text("head_sha"),
   verdict: text().$type<ReviewVerdict>(),

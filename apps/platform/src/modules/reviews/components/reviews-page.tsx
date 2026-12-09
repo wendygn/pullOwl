@@ -3,7 +3,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { type FormEvent, useEffect, useState } from "react";
 import { authClient } from "../../auth/client";
 import { Wordmark } from "../../marketing/components/wordmark";
-import { fetchReview, fetchReviews, requestReview } from "../client";
+import { cancelReview, fetchReview, fetchReviews, requestReview } from "../client";
 import type { Review } from "../types";
 import { ReviewReport } from "./review-report";
 
@@ -17,6 +17,7 @@ export function ReviewsPage() {
   const [history, setHistory] = useState<Review[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const [canceling, setCanceling] = useState(false);
   const reviewIsRunning =
     review !== null && (review.status === "queued" || review.status === "running");
 
@@ -68,6 +69,23 @@ export function ReviewsPage() {
       setError(submitError instanceof Error ? submitError.message : String(submitError));
     } finally {
       setPending(false);
+    }
+  }
+
+  async function handleCancel() {
+    if (!review) return;
+
+    setCanceling(true);
+    setError(null);
+
+    try {
+      const canceled = await cancelReview(review.id);
+      setReview(canceled);
+      setHistory((current) => current.map((item) => (item.id === canceled.id ? canceled : item)));
+    } catch (cancelError) {
+      setError(cancelError instanceof Error ? cancelError.message : String(cancelError));
+    } finally {
+      setCanceling(false);
     }
   }
 
@@ -183,7 +201,11 @@ export function ReviewsPage() {
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_308px]">
           <div className="min-w-0">
-            {review ? <ReviewReport review={review} /> : <EmptyReport />}
+            {review ? (
+              <ReviewReport canceling={canceling} onCancel={handleCancel} review={review} />
+            ) : (
+              <EmptyReport />
+            )}
           </div>
 
           <aside className="min-w-0 lg:sticky lg:top-6 lg:self-start">
@@ -328,6 +350,7 @@ const statusLabel: Record<Review["status"], string> = {
   running: "Running",
   succeeded: "Done",
   failed: "Failed",
+  canceled: "Canceled",
 };
 
 function formatDate(value: string) {

@@ -17,6 +17,10 @@ export function fetchReview(reviewId: string) {
   return send<Review>(`/api/reviews/${reviewId}`);
 }
 
+export function cancelReview(reviewId: string) {
+  return send<Review>(`/api/reviews/${reviewId}/cancel`, { method: "POST" });
+}
+
 async function send<T>(path: string, init: RequestInit = {}): Promise<T> {
   const response = await fetch(`${apiUrl}${path}`, {
     ...init,

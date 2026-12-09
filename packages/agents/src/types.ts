@@ -37,6 +37,8 @@ export type ReviewPullRequestInput = {
   headSha: string;
   diff: string;
   repoDirectory: string;
+  /** Aborting stops the reviewer at its next step, for a review the user cancelled. */
+  signal?: AbortSignal | undefined;
 };
 
 export type ReviewRun = {

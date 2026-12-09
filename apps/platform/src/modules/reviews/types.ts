@@ -1,10 +1,15 @@
-export type ReviewStatus = "queued" | "running" | "succeeded" | "failed";
+export type ReviewStatus = "queued" | "running" | "succeeded" | "failed" | "canceled";
 
 export type ReviewVerdict = "approve" | "needs_changes";
 
 export type ReviewSeverity = "blocker" | "fix" | "nit";
 
-export type ReviewCategory = "correctness" | "security" | "performance" | "maintainability" | "rules";
+export type ReviewCategory =
+  | "correctness"
+  | "security"
+  | "performance"
+  | "maintainability"
+  | "rules";
 
 export type ReviewFinding = {
   file: string;
