@@ -26,7 +26,7 @@ export function ReviewReport({ review, onCancel, canceling = false }: ReviewRepo
   const reviewIsRunning = review.status === "queued" || review.status === "running";
 
   return (
-    <article className="overflow-hidden rounded-xl border border-foreground/10 bg-card">
+    <article className="overflow-hidden rounded-xl border border-foreground/10 bg-card/90 shadow-[0_24px_70px_-45px_rgba(49,87,255,0.9)] backdrop-blur-xl">
       <header className="flex flex-wrap items-start justify-between gap-3 border-b border-foreground/10 px-5 py-4 sm:px-6">
         <div>
           <p className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
@@ -44,6 +44,7 @@ export function ReviewReport({ review, onCancel, canceling = false }: ReviewRepo
           {review.status === "succeeded" ? null : <StatusChip status={review.status} />}
           {reviewIsRunning && onCancel ? (
             <Button
+              data-button="secondary"
               disabled={canceling}
               onClick={onCancel}
               size="sm"

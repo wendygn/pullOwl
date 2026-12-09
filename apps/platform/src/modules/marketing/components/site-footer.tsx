@@ -15,7 +15,7 @@ export function SiteFooter() {
 
           <nav aria-label="Account" className="flex gap-10 text-[13px]">
             <div className="space-y-2">
-              <p className="font-mono text-[11px] tracking-wide text-background/50">workspace</p>
+              <p className="font-mono text-[11px] tracking-wide text-background/65">workspace</p>
               <ul className="space-y-1.5">
                 <li>
                   <Link
@@ -44,7 +44,7 @@ export function SiteFooter() {
               </ul>
             </div>
             <div className="space-y-2">
-              <p className="font-mono text-[11px] tracking-wide text-background/50">limits</p>
+              <p className="font-mono text-[11px] tracking-wide text-background/65">limits</p>
               <ul className="space-y-1.5 text-background/60">
                 <li>Public repositories</li>
                 <li>No GitHub app</li>
@@ -54,7 +54,7 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        <p className="mt-10 border-t border-background/15 pt-6 font-mono text-[11px] text-background/50">
+        <p className="mt-10 border-t border-background/15 pt-6 font-mono text-[11px] text-background/65">
           © 2026 pullOwl
         </p>
       </div>

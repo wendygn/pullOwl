@@ -4,7 +4,7 @@ import { Wordmark } from "./wordmark";
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-foreground/10 bg-background">
+    <header className="border-b border-foreground/10 bg-background/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-6 px-6">
         <Link aria-label="pullOwl home" to="/">
           <Wordmark />
@@ -32,7 +32,8 @@ export function SiteHeader() {
             </Link>
           </span>
           <Link
-            className={`${buttonVariants()} h-9 px-3 text-[13px] whitespace-nowrap transition-transform hover:-translate-y-px active:translate-y-px sm:px-3.5 sm:text-sm`}
+            className={`${buttonVariants()} h-9 px-3 text-[13px] whitespace-nowrap sm:px-3.5 sm:text-sm`}
+            data-button="primary"
             to="/reviews"
           >
             Review a pull request

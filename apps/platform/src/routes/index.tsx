@@ -10,7 +10,7 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   return (
-    <div className="min-h-svh bg-background">
+    <div className="min-h-svh">
       <SiteHeader />
       <main>
         <Hero />
@@ -39,13 +39,15 @@ function Hero() {
           </p>
           <div className="mt-8 flex gap-2.5" data-enter="2">
             <Link
-              className={`${buttonVariants()} h-11 flex-1 px-3 text-[13px] whitespace-nowrap transition-transform hover:-translate-y-px active:translate-y-px sm:flex-none sm:px-5 sm:text-sm`}
+              className={`${buttonVariants()} h-11 flex-1 px-3 text-[13px] whitespace-nowrap sm:flex-none sm:px-5 sm:text-sm`}
+              data-button="primary"
               to="/reviews"
             >
               Review a pull request
             </Link>
             <a
-              className={`${buttonVariants({ variant: "outline" })} h-11 flex-1 px-3 text-[13px] whitespace-nowrap transition-transform hover:-translate-y-px active:translate-y-px sm:flex-none sm:px-5 sm:text-sm`}
+              className={`${buttonVariants({ variant: "outline" })} h-11 flex-1 px-3 text-[13px] whitespace-nowrap sm:flex-none sm:px-5 sm:text-sm`}
+              data-button="secondary"
               href="#how"
             >
               How it works
@@ -124,7 +126,7 @@ function Reports() {
         {severities.map((severity) => (
           <li
             key={severity.tone}
-            className="flex flex-col rounded-xl border border-foreground/10 bg-card p-6 transition-transform duration-200 hover:-translate-y-0.5"
+            className="flex flex-col rounded-xl border border-foreground/10 bg-card/80 p-6 shadow-[0_20px_50px_-35px_rgba(49,87,255,0.8)] backdrop-blur-sm transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-primary/45"
           >
             <span
               className={`h-0.5 w-10 rounded-full ${severityBar[severity.tone]}`}
@@ -141,7 +143,7 @@ function Reports() {
 
       <dl className="mt-12 grid gap-px overflow-hidden rounded-xl border border-foreground/10 bg-foreground/10 sm:grid-cols-3">
         {reportRules.map((rule) => (
-          <div className="bg-background px-6 py-5" key={rule.label}>
+          <div className="bg-card/60 px-6 py-5" key={rule.label}>
             <dt className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
               {rule.label}
             </dt>
@@ -216,7 +218,7 @@ function HowItWorks() {
 
           <dl className="mt-4 grid gap-px overflow-hidden rounded-xl border border-foreground/10 bg-foreground/10 sm:grid-cols-3">
             {reviewStates.map((state) => (
-              <div className="bg-background px-5 py-4" key={state.name}>
+              <div className="bg-card/60 px-5 py-4" key={state.name}>
                 <dt className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
                   {state.name}
                 </dt>
@@ -235,7 +237,7 @@ function Close() {
     <section className="flex min-h-svh flex-col bg-foreground text-background">
       <div className="mx-auto flex flex-1 flex-col justify-center gap-8 px-6 py-24 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-[560px]">
-          <p className="font-mono text-[11px] tracking-[0.14em] text-background/50 uppercase">
+          <p className="font-mono text-[11px] tracking-[0.14em] text-background/65 uppercase">
             Start
           </p>
           <h2 className="mt-4 text-[36px] leading-[1.08] font-medium tracking-[-0.035em] text-balance sm:text-[48px]">
@@ -247,7 +249,8 @@ function Close() {
             Create an account, paste a URL, and read the report. Nothing to install.
           </p>
           <Link
-            className={`${buttonVariants()} h-11 px-5 text-sm transition-transform hover:-translate-y-px active:translate-y-px`}
+            className={`${buttonVariants()} h-11 px-5 text-sm`}
+            data-button="primary"
             to="/signup"
           >
             Create an account

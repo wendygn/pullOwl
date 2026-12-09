@@ -104,14 +104,14 @@ export function ReviewsPage() {
 
   if (!session) {
     return (
-      <div className="min-h-svh bg-background">
+      <div className="min-h-svh">
         <AppHeader />
         <main className="mx-auto w-full max-w-6xl px-6">
           <div
             className="mx-auto flex min-h-[70svh] max-w-[460px] flex-col justify-center"
             data-enter
           >
-            <div className="rounded-2xl border border-foreground/10 bg-card p-6 sm:p-8">
+            <div className="rounded-2xl border border-foreground/10 bg-card/90 p-6 shadow-[0_28px_80px_-40px_rgba(49,87,255,0.8)] backdrop-blur-xl sm:p-8">
               <h1 className="text-[24px] leading-[1.15] font-medium tracking-[-0.03em]">
                 Sign in to review pull requests
               </h1>
@@ -120,13 +120,15 @@ export function ReviewsPage() {
               </p>
               <div className="mt-7 flex flex-col gap-2.5 sm:flex-row">
                 <Link
-                  className={`${buttonVariants()} h-11 flex-1 px-5 text-sm transition-transform hover:-translate-y-px active:translate-y-px`}
+                  className={`${buttonVariants()} h-11 flex-1 px-5 text-sm`}
+                  data-button="primary"
                   to="/signin"
                 >
                   Sign in
                 </Link>
                 <Link
-                  className={`${buttonVariants({ variant: "outline" })} h-11 flex-1 px-5 text-sm transition-transform hover:-translate-y-px active:translate-y-px`}
+                  className={`${buttonVariants({ variant: "outline" })} h-11 flex-1 px-5 text-sm`}
+                  data-button="secondary"
                   to="/signup"
                 >
                   Create an account
@@ -143,7 +145,7 @@ export function ReviewsPage() {
   }
 
   return (
-    <div className="min-h-svh bg-background">
+    <div className="min-h-svh">
       <AppHeader email={session.user.email} onSignOut={handleSignOut} />
       <main className="mx-auto w-full max-w-6xl px-6 py-10">
         <header>
@@ -160,7 +162,7 @@ export function ReviewsPage() {
         </header>
 
         <form
-          className="mt-6 rounded-xl border border-foreground/10 bg-card p-4 sm:p-5"
+          className="mt-6 rounded-xl border border-foreground/10 bg-card/90 p-4 shadow-[0_24px_70px_-45px_rgba(49,87,255,0.9)] backdrop-blur-xl sm:p-5"
           onSubmit={handleSubmit}
         >
           <label className="text-[13px] font-medium" htmlFor="pr-url">
@@ -178,7 +180,8 @@ export function ReviewsPage() {
               value={prUrl}
             />
             <Button
-              className="h-11 px-5 text-sm transition-transform hover:-translate-y-px active:translate-y-px"
+              className="h-11 px-5 text-sm"
+              data-button="primary"
               disabled={pending || reviewIsRunning || prUrl.trim().length === 0}
               type="submit"
             >
@@ -255,7 +258,7 @@ export function ReviewsPage() {
 
 function AppHeader({ email, onSignOut }: { email?: string | undefined; onSignOut?: () => void }) {
   return (
-    <header className="border-b border-foreground/10 bg-background">
+    <header className="border-b border-foreground/10 bg-background/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-6">
         <Link aria-label="pullOwl home" to="/">
           <Wordmark />
@@ -323,7 +326,7 @@ const emptyFacts = [
 
 function EmptyReport() {
   return (
-    <section className="flex min-h-[360px] flex-col justify-center rounded-xl border border-foreground/10 bg-card px-6 py-10 sm:px-8">
+    <section className="flex min-h-[360px] flex-col justify-center rounded-xl border border-foreground/10 bg-card/80 px-6 py-10 backdrop-blur-sm sm:px-8">
       <p className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
         No report open
       </p>

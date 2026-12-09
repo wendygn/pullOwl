@@ -7,18 +7,18 @@ import type { ReactNode } from "react";
  */
 export function ReviewWindow() {
   return (
-    <div className="relative h-[236px] overflow-hidden rounded-[26px] bg-[linear-gradient(155deg,#eaeef7_0%,#e2e7f3_48%,#d8dff0_100%)] ring-1 ring-foreground/10 sm:h-[440px] lg:h-[min(680px,calc(100svh-190px))]">
+    <div className="review-window relative h-[236px] overflow-hidden rounded-[26px] ring-1 ring-white/15 sm:h-[440px] lg:h-[min(680px,calc(100svh-190px))]">
       <div
-        className="pointer-events-none absolute inset-0 opacity-50 [background-image:radial-gradient(rgba(11,12,14,0.14)_1px,transparent_1px)] [background-size:22px_22px]"
+        className="review-window-lines pointer-events-none absolute inset-0 opacity-70"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -left-24 -top-24 size-[420px] rounded-full bg-white/45 blur-3xl"
+        className="pointer-events-none absolute -left-24 -top-24 size-[420px] rounded-full bg-primary/25 blur-3xl"
         aria-hidden="true"
       />
 
       {/* The window runs past the frame's right and bottom edges on purpose. */}
-      <div className="absolute left-4 right-4 top-4 bottom-4 overflow-hidden rounded-xl bg-card shadow-[0_30px_70px_-32px_rgba(11,12,14,0.5)] ring-1 ring-foreground/10 sm:left-8 sm:right-[-32px] sm:top-8 sm:bottom-[-56px]">
+      <div className="absolute left-4 right-4 top-4 bottom-4 overflow-hidden rounded-xl bg-card/95 shadow-[0_30px_70px_-28px_rgba(5,10,35,0.85)] ring-1 ring-white/15 backdrop-blur-xl sm:left-8 sm:right-[-32px] sm:top-8 sm:bottom-[-56px]">
         <div className="flex items-center justify-between gap-4 border-b border-foreground/10 px-5 py-3.5">
           <p className="flex min-w-0 items-baseline gap-2 text-[13px]">
             <span className="truncate font-mono text-[12px] text-muted-foreground">
@@ -94,7 +94,7 @@ export function ReviewWindow() {
       </div>
 
       {/* Verdict card, dealt over the window's lower-left corner. */}
-      <div className="absolute bottom-6 left-6 hidden w-[248px] rounded-xl lg:block bg-card p-4 shadow-[0_18px_40px_-20px_rgba(11,12,14,0.45)] ring-1 ring-foreground/10">
+      <div className="absolute bottom-6 left-6 hidden w-[248px] rounded-xl bg-card/95 p-4 shadow-[0_18px_40px_-16px_rgba(5,10,35,0.8)] ring-1 ring-white/15 backdrop-blur-xl lg:block">
         <p className="flex items-center justify-between font-mono text-[11px] text-muted-foreground">
           <span>acme/checkout#482</span>
           <span className="inline-flex items-center gap-1.5">
