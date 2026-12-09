@@ -44,7 +44,8 @@ export function ReviewReport({ review, onCancel, canceling = false }: ReviewRepo
           {review.status === "succeeded" ? null : <StatusChip status={review.status} />}
           {reviewIsRunning && onCancel ? (
             <Button
-              data-button="secondary"
+              className="h-11 border-destructive/35 bg-destructive/10 px-3 text-destructive hover:bg-destructive/20 hover:text-destructive sm:h-8"
+              data-button="danger"
               disabled={canceling}
               onClick={onCancel}
               size="sm"

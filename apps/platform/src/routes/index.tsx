@@ -234,10 +234,10 @@ function HowItWorks() {
 
 function Close() {
   return (
-    <section className="flex min-h-svh flex-col bg-foreground text-background">
-      <div className="mx-auto flex flex-1 flex-col justify-center gap-8 px-6 py-24 sm:flex-row sm:items-end sm:justify-between">
+    <section className="close-surface flex min-h-svh flex-col text-foreground">
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center gap-8 px-6 py-24 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-[560px]">
-          <p className="font-mono text-[11px] tracking-[0.14em] text-background/65 uppercase">
+          <p className="font-mono text-[11px] tracking-[0.14em] text-foreground/60 uppercase">
             Start
           </p>
           <h2 className="mt-4 text-[36px] leading-[1.08] font-medium tracking-[-0.035em] text-balance sm:text-[48px]">
@@ -245,7 +245,7 @@ function Close() {
           </h2>
         </div>
         <div className="space-y-4">
-          <p className="max-w-[34ch] text-[15px] leading-[1.6] text-background/70">
+          <p className="max-w-[34ch] text-[15px] leading-[1.6] text-foreground/70">
             Create an account, paste a URL, and read the report. Nothing to install.
           </p>
           <Link
