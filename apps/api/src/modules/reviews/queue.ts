@@ -12,8 +12,9 @@ export function enqueueReview(reviewId: string) {
 }
 
 /**
- * A job that a worker already picked up is locked, so removal only reaches the jobs that are
- * still waiting. A running review stops because the worker watches its status instead.
+ * A job that a worker already locked returns 0 instead of being removed, so the removal only
+ * reaches the jobs that are still waiting. A running review stops because the worker watches its
+ * status instead.
  */
 export function cancelReviewJob(reviewId: string) {
   return reviewQueue.remove(reviewId);

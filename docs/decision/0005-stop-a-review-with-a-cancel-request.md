@@ -23,6 +23,9 @@ Cancelling is cooperative. The cancel request records the intent and a worker wa
 - Every status write in the worker is guarded against `canceled`, so a cancel that lands at the
   same moment as a success or a failure cannot be overwritten. A cancelled run finishes the job
   without recording an error, because nothing went wrong.
+- The cancel request is guarded the other way: it only accepts a review that is still `queued` or
+  `running`, so a review the worker just finished keeps its report instead of being hidden behind
+  a late cancel.
 
 ## Consequences
 

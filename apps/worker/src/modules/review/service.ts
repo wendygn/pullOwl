@@ -74,7 +74,7 @@ export async function processReview(reviewId: string) {
     await db
       .update(reviews)
       .set({ status: "failed", error: errorMessage(error), completedAt: new Date() })
-      .where(eq(reviews.id, review.id));
+      .where(and(eq(reviews.id, review.id), ne(reviews.status, "canceled")));
 
     throw error;
   } finally {

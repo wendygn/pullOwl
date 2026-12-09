@@ -1,5 +1,5 @@
 import { db, reviews } from "@pull-owl/db";
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, inArray } from "drizzle-orm";
 import { cancelReviewJob, enqueueReview } from "./queue.js";
 import { parsePullRequestUrl } from "./schema.js";
 
@@ -71,13 +71,27 @@ export async function cancelReview(userId: string, reviewId: string) {
 
   if (review.status !== "queued" && review.status !== "running") return review;
 
+  // The worker can finish the review between the read above and this write. Then the finished
+  // report stays, and the caller reads the status the worker wrote instead of a stale one.
   const [canceled] = await db
     .update(reviews)
     .set({ status: "canceled", completedAt: new Date() })
-    .where(and(eq(reviews.id, review.id), eq(reviews.userId, userId)))
+    .where(
+      and(
+        eq(reviews.id, review.id),
+        eq(reviews.userId, userId),
+        inArray(reviews.status, ["queued", "running"]),
+      ),
+    )
     .returning();
 
-  await cancelReviewJob(review.id);
+  if (!canceled) return getReview(userId, review.id);
 
-  return canceled ?? review;
+  // A running job is locked and removal is a no-op, but a Redis error here must not fail a
+  // cancel the database already recorded: the worker returns early on its own.
+  if (review.status === "queued") {
+    await cancelReviewJob(review.id).catch(() => undefined);
+  }
+
+  return canceled;
 }
