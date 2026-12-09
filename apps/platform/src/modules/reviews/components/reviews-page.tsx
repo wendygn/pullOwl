@@ -111,7 +111,7 @@ export function ReviewsPage() {
             className="mx-auto flex min-h-[70svh] max-w-[460px] flex-col justify-center"
             data-enter
           >
-            <div className="rounded-2xl border border-foreground/10 bg-card/90 p-6 shadow-[0_28px_80px_-40px_rgba(49,87,255,0.8)] backdrop-blur-xl sm:p-8">
+            <div className="rounded-2xl border border-foreground/10 bg-card p-6 shadow-[var(--shadow-2)] sm:p-8">
               <h1 className="text-[24px] leading-[1.15] font-medium tracking-[-0.03em]">
                 Sign in to review pull requests
               </h1>
@@ -162,7 +162,7 @@ export function ReviewsPage() {
         </header>
 
         <form
-          className="mt-6 rounded-xl border border-foreground/10 bg-card/90 p-4 shadow-[0_24px_70px_-45px_rgba(49,87,255,0.9)] backdrop-blur-xl sm:p-5"
+          className="mt-6 rounded-xl border border-foreground/10 bg-card p-4 shadow-[var(--shadow-1)] sm:p-5"
           onSubmit={handleSubmit}
         >
           <label className="text-[13px] font-medium" htmlFor="pr-url">
@@ -326,7 +326,7 @@ const emptyFacts = [
 
 function EmptyReport() {
   return (
-    <section className="flex min-h-[360px] flex-col justify-center rounded-xl border border-foreground/10 bg-card/80 px-6 py-10 backdrop-blur-sm sm:px-8">
+    <section className="flex min-h-[360px] flex-col justify-center rounded-xl border border-foreground/10 bg-card px-6 py-10 sm:px-8">
       <p className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
         No report open
       </p>

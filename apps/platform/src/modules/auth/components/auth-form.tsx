@@ -52,7 +52,7 @@ export function AuthForm({ mode }: AuthFormProps) {
 
       <div className="flex flex-1 items-center justify-center px-6 pb-16">
         <div className="w-full max-w-[420px]" data-enter>
-          <div className="rounded-2xl border border-foreground/10 bg-card/90 p-6 shadow-[0_28px_80px_-40px_rgba(49,87,255,0.8)] backdrop-blur-xl sm:p-8">
+          <div className="rounded-2xl border border-foreground/10 bg-card p-6 shadow-[var(--shadow-2)] sm:p-8">
             <h1 className="text-[26px] leading-[1.15] font-medium tracking-[-0.03em]">
               {isSignUp ? "Create your account" : "Sign in"}
             </h1>

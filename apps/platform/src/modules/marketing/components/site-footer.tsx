@@ -3,7 +3,7 @@ import { Wordmark } from "./wordmark";
 
 export function SiteFooter() {
   return (
-    <footer className="site-footer border-t border-foreground/15">
+    <footer className="site-footer border-t border-foreground/10">
       <div className="mx-auto w-full max-w-6xl px-6 py-10">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
           <div className="space-y-2">

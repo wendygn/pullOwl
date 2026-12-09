@@ -1,45 +1,44 @@
 import type { ReactNode } from "react";
 
 /**
- * The hero's window: a review report drawn as the page the product actually shows,
- * cut by the art frame on its right and bottom edges, with the verdict card dealt over
- * its lower-left corner. The three lines in the card cycle once every 3.6 s.
+ * The hero's window: a review report drawn as the page the product actually shows. The findings
+ * run out of the window under a fade so the cut reads as "more below", and the verdict sits
+ * pinned to the window's foot. Its three lines cycle once every 3.6 s.
  */
 export function ReviewWindow() {
   return (
-    <div className="review-window relative h-[236px] overflow-hidden rounded-[26px] ring-1 ring-white/15 sm:h-[440px] lg:h-[min(680px,calc(100svh-190px))]">
+    <div className="review-window relative h-[272px] overflow-hidden rounded-[26px] ring-1 ring-white/15 sm:h-[440px] lg:h-[min(680px,calc(100svh-190px))]">
       <div
         className="review-window-lines pointer-events-none absolute inset-0 opacity-70"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -left-24 -top-24 size-[420px] rounded-full bg-primary/25 blur-3xl"
+        className="pointer-events-none absolute -left-24 -top-24 size-[420px] rounded-full bg-white/5 blur-3xl"
         aria-hidden="true"
       />
 
-      {/* The window runs past the frame's right and bottom edges on purpose. */}
-      <div className="absolute left-4 right-4 top-4 bottom-4 overflow-hidden rounded-xl bg-card/95 shadow-[0_30px_70px_-28px_rgba(5,10,35,0.85)] ring-1 ring-white/15 backdrop-blur-xl sm:left-8 sm:right-[-32px] sm:top-8 sm:bottom-[-56px]">
-        <div className="flex items-center justify-between gap-4 border-b border-foreground/10 px-5 py-3.5">
+      <div className="absolute inset-3 flex flex-col overflow-hidden rounded-xl bg-card shadow-[var(--shadow-2)] ring-1 ring-white/12 sm:inset-6 lg:inset-8">
+        <div className="flex shrink-0 items-center justify-between gap-4 border-b border-foreground/10 px-4 py-3 sm:px-5 sm:py-3.5">
           <p className="flex min-w-0 items-baseline gap-2 text-[13px]">
             <span className="truncate font-mono text-[12px] text-muted-foreground">
               acme/checkout
             </span>
             <span className="font-medium">#482</span>
           </p>
-          <div className="hidden shrink-0 items-center gap-1.5 text-[11px] font-medium sm:flex">
+          <div className="flex shrink-0 items-center gap-1.5 text-[11px] font-medium">
             <SeverityChip tone="blocker" label="1 blocker" />
-            <SeverityChip tone="fix" label="2 fixes" />
-            <SeverityChip tone="nit" label="1 nit" />
+            <span className="hidden sm:contents">
+              <SeverityChip tone="fix" label="2 fixes" />
+              <SeverityChip tone="nit" label="1 nit" />
+            </span>
           </div>
         </div>
 
-        <div className="px-5 py-4">
-          <p className="max-w-[46ch] text-[12.5px] leading-5 text-muted-foreground">
-            Refunds are retried and an idempotency key is stored before the retry fires.
-          </p>
-        </div>
+        <p className="shrink-0 px-4 pt-3 text-[12.5px] leading-5 text-muted-foreground sm:px-5 sm:pt-4">
+          Refunds are retried and an idempotency key is stored before the retry fires.
+        </p>
 
-        <div className="space-y-3.5 px-5 pb-5">
+        <div className="review-window-fade min-h-0 flex-1 space-y-3 px-4 pt-3 sm:space-y-3.5 sm:px-5">
           <Finding
             body="The whole session object is written to the log when a refund fails. The cookie alone is enough to sign in as the customer."
             file="apps/api/refunds.ts"
@@ -50,9 +49,7 @@ export function ReviewWindow() {
           >
             <pre className="mt-3 overflow-x-auto rounded-md bg-muted/70 p-3 font-mono text-[11px] leading-5">
               <code>
-                <span className="text-muted-foreground">
-                  - logger.error("refund failed", session)
-                </span>
+                <span className="text-blocker">- logger.error("refund failed", session)</span>
                 {"\n"}
                 <span className="text-approve">
                   + logger.error("refund failed", {"{ userId }"})
@@ -78,42 +75,31 @@ export function ReviewWindow() {
             title="This helper only wraps toFixed"
             tone="nit"
           />
+        </div>
 
-          <div className="mt-4 space-y-1.5 border-t border-foreground/10 pt-3.5">
-            <p className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
-              Not reviewed · 2
+        <div className="shrink-0 border-t border-foreground/10 px-4 py-3 sm:px-5 sm:py-4">
+          <p className="flex items-center justify-between font-mono text-[11px] text-muted-foreground">
+            <span>acme/checkout#482</span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="size-1.5 rounded-full bg-foreground/40" aria-hidden="true" />
+              review
+            </span>
+          </p>
+          <div className="relative mt-1.5 h-6 sm:h-7" data-loop>
+            <p className="absolute inset-0 text-[14px] leading-6 font-medium sm:text-[15px] sm:leading-7">
+              Reading the diff
             </p>
-            <p className="font-mono text-[11px] text-muted-foreground">
-              pnpm-lock.yaml · generated file
+            <p className="absolute inset-0 text-[14px] leading-6 font-medium sm:text-[15px] sm:leading-7">
+              3 findings · 1 blocker
             </p>
-            <p className="font-mono text-[11px] text-muted-foreground">
-              docs/api.md · too large for one review
+            <p className="absolute inset-0 text-[14px] leading-6 font-medium text-blocker sm:text-[15px] sm:leading-7">
+              Needs changes
             </p>
           </div>
-        </div>
-      </div>
-
-      {/* Verdict card, dealt over the window's lower-left corner. */}
-      <div className="absolute bottom-6 left-6 hidden w-[248px] rounded-xl bg-card/95 p-4 shadow-[0_18px_40px_-16px_rgba(5,10,35,0.8)] ring-1 ring-white/15 backdrop-blur-xl lg:block">
-        <p className="flex items-center justify-between font-mono text-[11px] text-muted-foreground">
-          <span>acme/checkout#482</span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
-            review
-          </span>
-        </p>
-        <div className="relative mt-2 h-7" data-loop>
-          <p className="absolute inset-0 text-[15px] leading-7 font-medium">Reading the diff</p>
-          <p className="absolute inset-0 text-[15px] leading-7 font-medium">
-            3 findings · 1 blocker
-          </p>
-          <p className="absolute inset-0 text-[15px] leading-7 font-medium text-blocker">
-            Needs changes
+          <p className="mt-1 hidden text-[12px] leading-5 text-muted-foreground sm:block">
+            Every finding names a file, a line, and what to change.
           </p>
         </div>
-        <p className="mt-1 text-[12px] leading-5 text-muted-foreground">
-          Every finding names a file, a line, and what to change.
-        </p>
       </div>
     </div>
   );

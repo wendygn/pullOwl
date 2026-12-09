@@ -3,35 +3,75 @@
 @source "../../packages/ui/src";
 
 /*
- * Palette: deep navy, electric cobalt, cool white, and translucent blue panels.
+ * Colour system (Isaac, "Color for Designers"): one brand hue, a real scale, tokens named by role.
+ *
+ * - One brand colour, lots of neutrals: cobalt is the only saturated hue, and it appears only
+ *   where an action lives (buttons, links, focus ring) plus the one product window in the hero.
+ * - Scale, never invented shades: every cobalt is #brand-50…900 and every surface is #neutral-0…4,
+ *   so a hover or pressed state is a step on the scale.
+ * - Tinted greys: the neutrals carry the same 228° hue at very low chroma, so they never read
+ *   grey beside the brand.
+ * - Tinted shadows: shadows are blue-black, not pure black.
+ * - Contrast: body text ≥ 4.5:1 on every surface it sits on (checked: 9.66 on the page, 8.83 on a card,
+ *   white on #brand-600 is 5.33).
  * Type: Geist + Geist Mono.
  */
 :root {
   --radius: 0.75rem;
 
-  --background: #070b1d;
-  --foreground: #f5f7ff;
-  --card: #101a3d;
-  --card-foreground: #f5f7ff;
-  --popover: #101a3d;
-  --popover-foreground: #f5f7ff;
-  --primary: #3157ff;
-  --primary-foreground: #ffffff;
-  --secondary: #172452;
-  --secondary-foreground: #f5f7ff;
-  --muted: #162348;
-  --muted-foreground: #a7b3d8;
-  --accent: #1b2c61;
-  --accent-foreground: #f5f7ff;
-  --destructive: #ff8585;
-  --border: #2b3b70;
-  --input: #34477f;
-  --ring: #7892ff;
+  /* Brand scale, one hue (cobalt, 228°). */
+  --brand-50: #eef2ff;
+  --brand-100: #dce4ff;
+  --brand-200: #c0cdff;
+  --brand-300: #9aaeff;
+  --brand-400: #7389ff;
+  --brand-500: #4d66ff;
+  --brand-600: #3157ff;
+  --brand-700: #2440d4;
+  --brand-800: #1c319f;
+  --brand-900: #16246f;
 
-  --severity-blocker: #ff8585;
-  --severity-fix: #f3c578;
-  --severity-nit: #a7b3d8;
-  --severity-approve: #66e3ae;
+  /* Neutral scale: the same hue, chroma pulled almost to zero. */
+  --neutral-0: #0b1020;
+  --neutral-1: #121a2e;
+  --neutral-2: #18213a;
+  --neutral-3: #1e2947;
+  --neutral-4: #26314f;
+  --neutral-line: #232e4d;
+
+  /* Text scale: three roles, not a shade for every mood. */
+  --text-1: #f2f5ff;
+  --text-2: #aeb9d6;
+  --text-3: #8d9aba;
+
+  /* Roles. Red, amber and green mean a review finding and nothing else. */
+  --background: var(--neutral-0);
+  --foreground: var(--text-1);
+  --card: var(--neutral-1);
+  --card-foreground: var(--text-1);
+  --popover: var(--neutral-1);
+  --popover-foreground: var(--text-1);
+  --primary: var(--brand-600);
+  --primary-foreground: #ffffff;
+  --secondary: var(--neutral-2);
+  --secondary-foreground: var(--text-1);
+  --muted: var(--neutral-2);
+  --muted-foreground: var(--text-2);
+  --accent: var(--neutral-3);
+  --accent-foreground: var(--text-1);
+  --destructive: #ff9b9b;
+  --border: var(--neutral-line);
+  --input: var(--neutral-4);
+  --ring: var(--brand-400);
+
+  /* Two depths only: a card rests on the page, the hero window sits above a section. */
+  --shadow-1: 0 1px 2px rgb(5 10 26 / 45%), 0 10px 28px -18px rgb(5 10 26 / 70%);
+  --shadow-2: 0 1px 2px rgb(5 10 26 / 45%), 0 28px 70px -40px rgb(5 10 26 / 85%);
+
+  --severity-blocker: #ff9b9b;
+  --severity-fix: #f0c67e;
+  --severity-nit: var(--text-3);
+  --severity-approve: #6ee0ad;
 }
 
 @theme inline {
@@ -58,9 +98,8 @@
 
   body {
     @apply font-sans;
-    background-image:
-      radial-gradient(ellipse 75% 45% at 12% 0%, rgb(49 87 255 / 22%), transparent 70%),
-      radial-gradient(ellipse 55% 40% at 95% 38%, rgb(37 68 196 / 14%), transparent 72%);
+    /* One quiet wash for depth. The brand hue stays off the ground, where nothing is clickable. */
+    background-image: linear-gradient(180deg, rgb(115 137 255 / 4%), transparent 45%);
     background-attachment: fixed;
   }
 
@@ -71,75 +110,25 @@
 }
 
 @layer components {
-  [data-button] {
-    position: relative;
-    transition:
-      transform 180ms cubic-bezier(0.22, 0.7, 0.2, 1),
-      background-position 350ms ease,
-      border-color 180ms ease,
-      box-shadow 180ms ease;
-  }
-
-  [data-button="primary"] {
-    background-image: linear-gradient(110deg, #2447e8 0%, #3d63f5 48%, #2447e8 100%);
-    background-size: 200% 100%;
-    box-shadow:
-      0 10px 26px -14px rgb(70 112 255 / 90%),
-      inset 0 1px 0 rgb(255 255 255 / 22%);
-  }
-
-  [data-button="secondary"] {
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%);
-  }
-
-  [data-button="danger"] {
-    box-shadow: inset 0 1px 0 rgb(255 133 133 / 10%);
-  }
-
-  [data-button]:not(:disabled):hover {
-    transform: translateY(-2px);
-  }
-
-  [data-button="primary"]:not(:disabled):hover {
-    background-position: 100% 0;
-    box-shadow:
-      0 14px 32px -12px rgb(70 112 255 / 80%),
-      inset 0 1px 0 rgb(255 255 255 / 28%);
-  }
-
-  [data-button="secondary"]:not(:disabled):hover {
-    border-color: #6381ff;
-    box-shadow: 0 10px 24px -18px rgb(99 129 255 / 80%);
-  }
-
-  [data-button="danger"]:not(:disabled):hover {
-    border-color: #ff9c9c;
-    box-shadow: 0 10px 24px -16px rgb(255 133 133 / 45%);
-  }
-
-  [data-button]:not(:disabled):active {
-    transform: translateY(1px) scale(0.99);
-  }
-
+  /* The closing band lifts one step off the page, quiet enough for the button to lead. */
   .close-surface {
     background:
-      radial-gradient(ellipse 70% 75% at 85% 15%, rgb(49 87 255 / 40%), transparent 68%),
-      radial-gradient(ellipse 60% 70% at 5% 100%, rgb(49 87 255 / 18%), transparent 70%),
-      linear-gradient(135deg, #050919 0%, #0a1435 55%, #10265f 100%);
+      radial-gradient(ellipse 80% 60% at 85% 0%, rgb(49 87 255 / 9%), transparent 70%),
+      linear-gradient(180deg, var(--neutral-0) 0%, var(--neutral-1) 100%);
   }
 
   .site-footer {
-    background: rgb(3 7 24 / 32%);
-    backdrop-filter: blur(16px);
+    background: var(--neutral-1);
   }
 
+  /* Links draw an underline in the brand colour: the one place colour joins an action. */
   .footer-link::after {
     position: absolute;
     right: 0;
     bottom: -3px;
     left: 0;
     height: 1px;
-    background: #7892ff;
+    background: var(--brand-400);
     content: "";
     transform: scaleX(0);
     transform-origin: right;
@@ -151,28 +140,92 @@
     transform-origin: left;
   }
 
+  /* The hero's product window is the one large area that carries the brand hue. */
   .review-window {
     background:
-      radial-gradient(circle at 12% 8%, rgb(115 150 255 / 52%), transparent 34%),
-      radial-gradient(circle at 82% 92%, rgb(32 75 255 / 55%), transparent 46%),
-      linear-gradient(145deg, #101b4a 0%, #132d92 52%, #081334 100%);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%);
+      radial-gradient(circle at 18% 12%, rgb(115 137 255 / 26%), transparent 42%),
+      linear-gradient(150deg, var(--brand-800) 0%, var(--brand-900) 55%, var(--neutral-1) 100%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%);
   }
 
   .review-window-lines {
-    background-image:
-      linear-gradient(rgb(255 255 255 / 4%) 1px, transparent 1px),
-      repeating-linear-gradient(
-        90deg,
-        transparent 0,
-        transparent 42px,
-        rgb(139 164 255 / 8%) 43px,
-        transparent 80px
-      );
-    background-size:
-      100% 28px,
-      auto;
+    background-image: linear-gradient(rgb(255 255 255 / 4%) 1px, transparent 1px);
+    background-size: 100% 28px;
   }
+
+  /* The findings run out of the window, so the cut reads as "more below" instead of truncated text. */
+  .review-window-fade {
+    overflow: hidden;
+    mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+  }
+}
+
+/*
+ * Buttons. Unlayered on purpose: `buttonVariants` already ships `bg-primary` and
+ * `hover:bg-primary/80`, and a utility in the later layer would beat any `@layer components`
+ * rule. Here each state is one step on the scale — rest 600, hover 500, pressed 700.
+ */
+[data-button] {
+  position: relative;
+  transition:
+    transform 180ms cubic-bezier(0.22, 0.7, 0.2, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+[data-button]:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+[data-button]:not(:disabled):active {
+  transform: translateY(1px) scale(0.99);
+}
+
+[data-button]:disabled {
+  box-shadow: none;
+}
+
+[data-button="primary"] {
+  background-color: var(--brand-600);
+  box-shadow:
+    var(--shadow-1),
+    inset 0 1px 0 rgb(255 255 255 / 16%);
+}
+
+[data-button="primary"]:not(:disabled):hover {
+  background-color: var(--brand-500);
+}
+
+[data-button="primary"]:not(:disabled):active {
+  background-color: var(--brand-700);
+}
+
+[data-button="secondary"] {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 4%);
+}
+
+[data-button="secondary"]:not(:disabled):hover {
+  background-color: var(--neutral-2);
+  border-color: var(--neutral-4);
+}
+
+[data-button="secondary"]:not(:disabled):active {
+  background-color: var(--neutral-3);
+}
+
+[data-button="danger"] {
+  background-color: rgb(255 155 155 / 12%);
+  box-shadow: inset 0 1px 0 rgb(255 155 155 / 8%);
+}
+
+[data-button="danger"]:not(:disabled):hover {
+  background-color: rgb(255 155 155 / 20%);
+  border-color: var(--destructive);
+}
+
+[data-button="danger"]:not(:disabled):active {
+  background-color: rgb(255 155 155 / 26%);
 }
 
 /* The hero enters once on load; nothing else on the page moves by itself. */

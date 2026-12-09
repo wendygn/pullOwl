@@ -57,7 +57,7 @@ function Hero() {
             className="mt-6 flex items-center gap-2 text-[13px] text-muted-foreground"
             data-enter="3"
           >
-            <span className="size-1.5 rounded-full bg-approve" aria-hidden="true" />
+            <span className="size-1.5 rounded-full bg-foreground/40" aria-hidden="true" />
             Most reviews finish in under a minute.
           </p>
         </div>
@@ -126,7 +126,7 @@ function Reports() {
         {severities.map((severity) => (
           <li
             key={severity.tone}
-            className="flex flex-col rounded-xl border border-foreground/10 bg-card/80 p-6 shadow-[0_20px_50px_-35px_rgba(49,87,255,0.8)] backdrop-blur-sm transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-primary/45"
+            className="flex flex-col rounded-xl border border-foreground/10 bg-card p-6 shadow-[var(--shadow-1)] transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-foreground/25"
           >
             <span
               className={`h-0.5 w-10 rounded-full ${severityBar[severity.tone]}`}
@@ -143,7 +143,7 @@ function Reports() {
 
       <dl className="mt-12 grid gap-px overflow-hidden rounded-xl border border-foreground/10 bg-foreground/10 sm:grid-cols-3">
         {reportRules.map((rule) => (
-          <div className="bg-card/60 px-6 py-5" key={rule.label}>
+          <div className="bg-card px-6 py-5" key={rule.label}>
             <dt className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
               {rule.label}
             </dt>
@@ -218,7 +218,7 @@ function HowItWorks() {
 
           <dl className="mt-4 grid gap-px overflow-hidden rounded-xl border border-foreground/10 bg-foreground/10 sm:grid-cols-3">
             {reviewStates.map((state) => (
-              <div className="bg-card/60 px-5 py-4" key={state.name}>
+              <div className="bg-card px-5 py-4" key={state.name}>
                 <dt className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
                   {state.name}
                 </dt>

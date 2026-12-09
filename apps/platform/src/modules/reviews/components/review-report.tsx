@@ -26,7 +26,7 @@ export function ReviewReport({ review, onCancel, canceling = false }: ReviewRepo
   const reviewIsRunning = review.status === "queued" || review.status === "running";
 
   return (
-    <article className="overflow-hidden rounded-xl border border-foreground/10 bg-card/90 shadow-[0_24px_70px_-45px_rgba(49,87,255,0.9)] backdrop-blur-xl">
+    <article className="overflow-hidden rounded-xl border border-foreground/10 bg-card shadow-[var(--shadow-2)]">
       <header className="flex flex-wrap items-start justify-between gap-3 border-b border-foreground/10 px-5 py-4 sm:px-6">
         <div>
           <p className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
@@ -62,8 +62,8 @@ export function ReviewReport({ review, onCancel, canceling = false }: ReviewRepo
         {reviewIsRunning ? (
           <p className="flex items-center gap-2.5 text-[14px] text-muted-foreground">
             <span className="relative flex size-2" aria-hidden="true">
-              <span className="absolute inline-flex size-2 animate-ping rounded-full bg-primary/60" />
-              <span className="relative inline-flex size-2 rounded-full bg-primary" />
+              <span className="absolute inline-flex size-2 animate-ping rounded-full bg-foreground/35" />
+              <span className="relative inline-flex size-2 rounded-full bg-foreground/70" />
             </span>
             Reading the pull request, <Elapsed since={review.createdAt} /> so far. Most reviews
             finish in under a minute.
