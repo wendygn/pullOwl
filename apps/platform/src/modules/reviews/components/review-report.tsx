@@ -1,5 +1,6 @@
 import { Button } from "@pull-owl/ui";
 import { useEffect, useState } from "react";
+import { reviewPrompt } from "../prompt";
 import type { Review, ReviewFinding, ReviewSeverity, ReviewStatus } from "../types";
 
 const severityOrder: ReviewSeverity[] = ["blocker", "fix", "nit"];
@@ -42,6 +43,7 @@ export function ReviewReport({ review, onCancel, canceling = false }: ReviewRepo
         <div className="flex items-center gap-2">
           {review.verdict ? <VerdictChip verdict={review.verdict} /> : null}
           {review.status === "succeeded" ? null : <StatusChip status={review.status} />}
+          {review.status === "succeeded" ? <CopyPromptButton review={review} /> : null}
           {reviewIsRunning && onCancel ? (
             <Button
               disabled={canceling}
@@ -130,8 +132,54 @@ export function ReviewReport({ review, onCancel, canceling = false }: ReviewRepo
             </ul>
           </section>
         ) : null}
+
+        {review.status === "succeeded" ? (
+          <p className="max-w-[68ch] text-[13px] leading-[1.6] text-muted-foreground">
+            Copy for coding agent turns this report into a prompt for Claude Code, Codex, or any
+            other agent working in the repository. pullOwl never runs that agent.
+          </p>
+        ) : null}
       </div>
     </article>
+  );
+}
+
+function CopyPromptButton({ review }: { review: Review }) {
+  const [copied, setCopied] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!copied) return;
+
+    const timer = setTimeout(() => setCopied(false), 2000);
+
+    return () => clearTimeout(timer);
+  }, [copied]);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(reviewPrompt(review));
+      setError(null);
+      setCopied(true);
+    } catch {
+      setError("The browser blocked the clipboard. Allow clipboard access and try again.");
+    }
+  }
+
+  return (
+    <span className="flex flex-wrap items-center justify-end gap-2">
+      <Button className="h-11 px-3 sm:h-8" onClick={copy} type="button" variant="outline">
+        {copied ? "Prompt copied" : "Copy for coding agent"}
+      </Button>
+      <span aria-live="polite" className="sr-only">
+        {copied ? "Prompt copied to the clipboard." : ""}
+      </span>
+      {error ? (
+        <span className="max-w-[34ch] text-[12px] leading-4 text-destructive" role="alert">
+          {error}
+        </span>
+      ) : null}
+    </span>
   );
 }
 
