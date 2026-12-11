@@ -1,4 +1,4 @@
-import { buttonVariants, Spinner } from "@pull-owl/ui";
+import { Alert, AlertDescription, AlertTitle, buttonVariants, Spinner } from "@pull-owl/ui";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { errorMessage } from "../format";
@@ -41,12 +41,10 @@ function ReviewDetail({ reviewId }: { reviewId: string }) {
 
       <div className="mt-5 max-w-[860px] space-y-4">
         {error ? (
-          <p
-            className="rounded-lg bg-destructive/8 px-3 py-2.5 text-[13px] leading-5 text-destructive"
-            role="alert"
-          >
-            {error}
-          </p>
+          <Alert className="border-destructive/20 bg-destructive-tint" variant="destructive">
+            <AlertTitle>Could not cancel the review</AlertTitle>
+            <AlertDescription>{error}</AlertDescription>
+          </Alert>
         ) : null}
 
         <DetailBody
@@ -76,7 +74,7 @@ function DetailBody({ review, loading, missing, canceling, onCancel }: DetailBod
 
   if (loading) {
     return (
-      <section className="grid min-h-[360px] place-items-center rounded-xl border border-foreground/10 bg-card">
+      <section className="grid min-h-[360px] place-items-center rounded-xl border border-border bg-card">
         <Spinner />
       </section>
     );
@@ -84,16 +82,16 @@ function DetailBody({ review, loading, missing, canceling, onCancel }: DetailBod
 
   if (missing) {
     return (
-      <section className="flex min-h-[360px] flex-col justify-center rounded-xl border border-foreground/10 bg-card px-6 py-10 sm:px-8">
+      <section className="flex min-h-[360px] flex-col justify-center rounded-xl border border-border bg-card px-6 py-10 sm:px-8">
         <p className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
           No report
         </p>
         <h1 className="mt-3 text-[18px] font-medium tracking-[-0.01em]">Review not found.</h1>
-        <p className="mt-2 max-w-[62ch] text-[14px] leading-[1.6] text-muted-foreground">
+        <p className="mt-2 max-w-[62ch] text-[14px] leading-[1.6] text-body-muted">
           This review does not exist, or it belongs to another account.
         </p>
         <Link
-          className={`${buttonVariants({ variant: "outline" })} mt-5 h-10 w-fit px-4 text-sm`}
+          className={`${buttonVariants({ variant: "outline" })} mt-5 h-11 w-fit px-4 text-sm sm:h-10`}
           to="/reviews/history"
         >
           Back to the history

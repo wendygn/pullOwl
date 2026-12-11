@@ -1,4 +1,4 @@
-import { Button, Input, Label } from "@pull-owl/ui";
+import { Alert, AlertDescription, AlertTitle, Button, Input, Label } from "@pull-owl/ui";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { type FormEvent, useState } from "react";
 import { Wordmark } from "../../marketing/components/wordmark";
@@ -43,20 +43,26 @@ export function AuthForm({ mode }: AuthFormProps) {
   }
 
   return (
-    <main className="flex min-h-svh flex-col bg-background">
-      <div className="mx-auto flex w-full max-w-6xl items-center px-6 py-6">
-        <Link aria-label="pullOwl home" to="/">
+    <main className="flex min-h-svh flex-col bg-background" id="main">
+      <a
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:border focus:border-border focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:shadow-sm"
+        href="#main"
+      >
+        Skip to content
+      </a>
+      <div className="mx-auto flex w-full max-w-7xl items-center px-6 py-6">
+        <Link aria-label="pullOwl home" className="inline-flex min-h-11 items-center" to="/">
           <Wordmark />
         </Link>
       </div>
 
       <div className="flex flex-1 items-center justify-center px-6 pb-16">
         <div className="w-full max-w-[420px]" data-enter>
-          <div className="rounded-2xl border border-foreground/10 bg-card p-6 sm:p-8">
+          <div className="rounded-xl border border-border bg-card p-6 sm:p-8">
             <h1 className="text-[26px] leading-[1.15] font-medium tracking-[-0.03em]">
               {isSignUp ? "Create your account" : "Sign in"}
             </h1>
-            <p className="mt-2.5 text-[14px] leading-[1.6] text-muted-foreground">
+            <p className="mt-2.5 text-[14px] leading-[1.6] text-body-muted">
               {isSignUp
                 ? "One email and a password. Your reviews are kept in the workspace."
                 : "Pick up the pull request reviews you started."}
@@ -103,6 +109,7 @@ export function AuthForm({ mode }: AuthFormProps) {
                 <Input
                   autoComplete={isSignUp ? "new-password" : "current-password"}
                   className="h-11 rounded-lg"
+                  aria-describedby={isSignUp ? "password-hint" : undefined}
                   id="password"
                   minLength={8}
                   name="password"
@@ -112,17 +119,19 @@ export function AuthForm({ mode }: AuthFormProps) {
                   value={password}
                 />
                 {isSignUp ? (
-                  <p className="text-[12px] text-muted-foreground">At least 8 characters.</p>
+                  <p className="text-[12px] text-muted-foreground" id="password-hint">
+                    At least 8 characters.
+                  </p>
                 ) : null}
               </div>
 
               {error ? (
-                <p
-                  className="rounded-lg bg-destructive/8 px-3 py-2.5 text-[13px] leading-5 text-destructive"
-                  role="alert"
-                >
-                  {error}
-                </p>
+                <Alert className="border-destructive/20 bg-destructive-tint" variant="destructive">
+                  <AlertTitle>
+                    Could not {isSignUp ? "create the account" : "sign you in"}
+                  </AlertTitle>
+                  <AlertDescription>{error}</AlertDescription>
+                </Alert>
               ) : null}
 
               <Button
@@ -134,10 +143,10 @@ export function AuthForm({ mode }: AuthFormProps) {
               </Button>
             </form>
 
-            <p className="mt-6 border-t border-foreground/10 pt-5 text-center text-[13px] text-muted-foreground">
+            <p className="mt-6 border-t border-border pt-5 text-center text-[13px] text-muted-foreground">
               {isSignUp ? "Already have an account? " : "Need an account? "}
               <Link
-                className="font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
+                className="font-medium text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:text-primary-hover hover:decoration-primary"
                 to={isSignUp ? "/signin" : "/signup"}
               >
                 {isSignUp ? "Sign in" : "Create an account"}
