@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as SigninRouteImport } from './routes/signin'
 import { Route as SignupRouteImport } from './routes/signup'
+import { Route as ReviewsReviewIdRouteImport } from './routes/reviews_.$reviewId'
+import { Route as ReviewsHistoryRouteImport } from './routes/reviews_.history'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +36,32 @@ const SignupRoute = SignupRouteImport.update({
   path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReviewsReviewIdRoute = ReviewsReviewIdRouteImport.update({
+  id: '/reviews_/$reviewId',
+  path: '/reviews/$reviewId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewsHistoryRoute = ReviewsHistoryRouteImport.update({
+  id: '/reviews_/history',
+  path: '/reviews/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/reviews': typeof ReviewsRoute
   '/signin': typeof SigninRoute
   '/signup': typeof SignupRoute
+  '/reviews/$reviewId': typeof ReviewsReviewIdRoute
+  '/reviews/history': typeof ReviewsHistoryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/reviews': typeof ReviewsRoute
   '/signin': typeof SigninRoute
   '/signup': typeof SignupRoute
+  '/reviews/$reviewId': typeof ReviewsReviewIdRoute
+  '/reviews/history': typeof ReviewsHistoryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +69,34 @@ export interface FileRoutesById {
   '/reviews': typeof ReviewsRoute
   '/signin': typeof SigninRoute
   '/signup': typeof SignupRoute
+  '/reviews_/$reviewId': typeof ReviewsReviewIdRoute
+  '/reviews_/history': typeof ReviewsHistoryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/reviews' | '/signin' | '/signup'
+  fullPaths:
+    | '/'
+    | '/reviews'
+    | '/signin'
+    | '/signup'
+    | '/reviews/$reviewId'
+    | '/reviews/history'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/reviews' | '/signin' | '/signup'
-  id: '__root__' | '/' | '/reviews' | '/signin' | '/signup'
+  to:
+    | '/'
+    | '/reviews'
+    | '/signin'
+    | '/signup'
+    | '/reviews/$reviewId'
+    | '/reviews/history'
+  id:
+    | '__root__'
+    | '/'
+    | '/reviews'
+    | '/signin'
+    | '/signup'
+    | '/reviews_/$reviewId'
+    | '/reviews_/history'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +104,8 @@ export interface RootRouteChildren {
   ReviewsRoute: typeof ReviewsRoute
   SigninRoute: typeof SigninRoute
   SignupRoute: typeof SignupRoute
+  ReviewsReviewIdRoute: typeof ReviewsReviewIdRoute
+  ReviewsHistoryRoute: typeof ReviewsHistoryRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +138,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reviews_/$reviewId': {
+      id: '/reviews_/$reviewId'
+      path: '/reviews/$reviewId'
+      fullPath: '/reviews/$reviewId'
+      preLoaderRoute: typeof ReviewsReviewIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reviews_/history': {
+      id: '/reviews_/history'
+      path: '/reviews/history'
+      fullPath: '/reviews/history'
+      preLoaderRoute: typeof ReviewsHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +160,8 @@ const rootRouteChildren: RootRouteChildren = {
   ReviewsRoute: ReviewsRoute,
   SigninRoute: SigninRoute,
   SignupRoute: SignupRoute,
+  ReviewsReviewIdRoute: ReviewsReviewIdRoute,
+  ReviewsHistoryRoute: ReviewsHistoryRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

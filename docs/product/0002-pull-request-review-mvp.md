@@ -15,7 +15,10 @@ must say which changed files were not reviewed.
 - Findings carry a severity (`blocker`, `fix`, `nit`), a category (`correctness`, `security`,
   `performance`, `maintainability`, `rules`), a file, and a line when the finding is about one
   line. The verdict is `approve` or `needs_changes`; any `blocker` forces `needs_changes`.
-- Every review is stored and listed, so a user can return to earlier reports.
+- Every review is stored and listed, so a user can return to earlier reports. The workspace shows
+  the six most recent; a history page lists them ten at a time, newest first.
+- Each report has its own URL, so a refresh, the back button, and a shared link all open the same
+  report.
 - A user can cancel a review that is queued or running. A cancelled review stops, keeps the
   partial work out of the report, and is listed as cancelled.
 - When a pull request is too large for one review, the reviewed files are reported and the rest
