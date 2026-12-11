@@ -1,4 +1,12 @@
-import { Button, buttonVariants, Input, Spinner } from "@pull-owl/ui";
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+  Button,
+  buttonVariants,
+  Input,
+  Spinner,
+} from "@pull-owl/ui";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { type FormEvent, useEffect, useState } from "react";
 import { fetchReviews, requestReview } from "../client";
@@ -24,6 +32,7 @@ function ReviewsWorkspace({ reviewId }: { reviewId?: string | undefined }) {
   const [prUrl, setPrUrl] = useState("");
   const [history, setHistory] = useState<Review[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [cancelError, setCancelError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const {
     review,
@@ -68,12 +77,12 @@ function ReviewsWorkspace({ reviewId }: { reviewId?: string | undefined }) {
   }
 
   async function handleCancel() {
-    setError(null);
+    setCancelError(null);
 
     try {
       await cancel();
-    } catch (cancelError) {
-      setError(errorMessage(cancelError));
+    } catch (cancelFailure) {
+      setCancelError(errorMessage(cancelFailure));
     }
   }
 
@@ -86,14 +95,14 @@ function ReviewsWorkspace({ reviewId }: { reviewId?: string | undefined }) {
         <h1 className="mt-3 text-[28px] leading-[1.12] font-medium tracking-[-0.03em] sm:text-[32px]">
           Pull request reviews
         </h1>
-        <p className="mt-3 max-w-[62ch] text-[15px] leading-[1.6] text-muted-foreground">
+        <p className="mt-3 max-w-[62ch] text-[15px] leading-[1.6] text-body-muted">
           Paste a public GitHub pull request URL. pullOwl reports what is dangerous, what needs a
           fix, and what is optional.
         </p>
       </header>
 
       <form
-        className="mt-6 rounded-xl border border-foreground/10 bg-card p-4 sm:p-5"
+        className="mt-6 rounded-xl border border-border bg-card p-4 sm:p-5"
         onSubmit={handleSubmit}
       >
         <label className="text-[13px] font-medium" htmlFor="pr-url">
@@ -101,6 +110,8 @@ function ReviewsWorkspace({ reviewId }: { reviewId?: string | undefined }) {
         </label>
         <div className="mt-2 flex flex-col gap-2 sm:flex-row">
           <Input
+            aria-describedby={error ? "pr-url-error" : undefined}
+            aria-invalid={error ? true : undefined}
             autoComplete="off"
             className="h-11 rounded-lg font-mono text-[13px] sm:flex-1"
             id="pr-url"
@@ -118,19 +129,33 @@ function ReviewsWorkspace({ reviewId }: { reviewId?: string | undefined }) {
             {reviewIsRunning ? "Reviewing" : "Review pull request"}
           </Button>
         </div>
+        {error ? (
+          <p
+            className="mt-2 flex items-start gap-2 text-[13px] leading-5 text-destructive"
+            id="pr-url-error"
+            role="alert"
+          >
+            <span
+              aria-hidden="true"
+              className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full border border-current text-[10px] leading-none font-semibold"
+            >
+              !
+            </span>
+            {error}
+          </p>
+        ) : null}
         <p className="mt-2.5 text-[12px] text-muted-foreground">
           Public repositories only. A private or missing pull request fails with a message that says
           so.
         </p>
-        {error ? (
-          <p
-            className="mt-3 rounded-lg bg-destructive/8 px-3 py-2.5 text-[13px] leading-5 text-destructive"
-            role="alert"
-          >
-            {error}
-          </p>
-        ) : null}
       </form>
+
+      {cancelError ? (
+        <Alert className="mt-6 border-destructive/20 bg-destructive-tint" variant="destructive">
+          <AlertTitle>Could not cancel the review</AlertTitle>
+          <AlertDescription>{cancelError}</AlertDescription>
+        </Alert>
+      ) : null}
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_308px]">
         <div className="min-w-0">
@@ -153,23 +178,26 @@ function ReviewsWorkspace({ reviewId }: { reviewId?: string | undefined }) {
             </p>
           ) : (
             <>
-              <ul className="mt-3 overflow-hidden rounded-xl border border-foreground/10 bg-card">
+              <ul className="mt-3 overflow-hidden rounded-xl border border-border bg-card">
                 {sidebarReviews.map((item) => {
                   const active = item.id === review?.id;
 
                   return (
                     <li
-                      className={`border-b border-foreground/10 last:border-b-0 ${active ? "bg-muted/60" : ""}`}
+                      className={`border-b border-border last:border-b-0 ${active ? "bg-primary-tint/70" : ""}`}
                       key={item.id}
                     >
                       <Link
-                        className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-muted/60"
+                        aria-current={active ? "page" : undefined}
+                        className="flex min-h-14 w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-muted/60"
                         params={{ reviewId: item.id }}
                         resetScroll={false}
                         to="/reviews/$reviewId"
                       >
                         <span className="min-w-0">
-                          <span className="block truncate text-[13px]">
+                          <span
+                            className={`block truncate text-[13px] ${active ? "font-medium" : ""}`}
+                          >
                             <span className="font-mono text-[12px] text-muted-foreground">
                               {item.owner}/{item.repo}
                             </span>{" "}
@@ -186,7 +214,7 @@ function ReviewsWorkspace({ reviewId }: { reviewId?: string | undefined }) {
                 })}
               </ul>
               <Link
-                className="mt-2 flex h-10 items-center justify-center gap-1.5 rounded-lg border border-foreground/10 bg-card text-[13px] text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
+                className={`${buttonVariants({ variant: "outline" })} mt-2 h-11 w-full gap-1.5 text-[13px] text-muted-foreground hover:text-foreground sm:h-10`}
                 to="/reviews/history"
               >
                 All reviews
@@ -232,7 +260,7 @@ function ReportArea({
 
   if (reviewLoading) {
     return (
-      <section className="grid min-h-[360px] place-items-center rounded-xl border border-foreground/10 bg-card">
+      <section className="grid min-h-[360px] place-items-center rounded-xl border border-border bg-card">
         <Spinner />
       </section>
     );
@@ -240,16 +268,16 @@ function ReportArea({
 
   if (reviewMissing) {
     return (
-      <section className="flex min-h-[360px] flex-col justify-center rounded-xl border border-foreground/10 bg-card px-6 py-10 sm:px-8">
+      <section className="flex min-h-[360px] flex-col justify-center rounded-xl border border-border bg-card px-6 py-10 sm:px-8">
         <p className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
           No report
         </p>
         <h2 className="mt-3 text-[18px] font-medium tracking-[-0.01em]">Review not found.</h2>
-        <p className="mt-2 max-w-[62ch] text-[14px] leading-[1.6] text-muted-foreground">
+        <p className="mt-2 max-w-[62ch] text-[14px] leading-[1.6] text-body-muted">
           This review does not exist, or it belongs to another account.
         </p>
         <Link
-          className={`${buttonVariants({ variant: "outline" })} mt-5 h-10 w-fit px-4 text-sm`}
+          className={`${buttonVariants({ variant: "outline" })} mt-5 h-11 w-fit px-4 text-sm sm:h-10`}
           to="/reviews"
         >
           Back to the workspace
@@ -269,7 +297,7 @@ const emptyFacts = [
 
 function EmptyReport() {
   return (
-    <section className="flex min-h-[360px] flex-col justify-center rounded-xl border border-foreground/10 bg-card px-6 py-10 sm:px-8">
+    <section className="flex min-h-[360px] flex-col justify-center rounded-xl border border-border bg-card px-6 py-10 sm:px-8">
       <p className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
         No report open
       </p>
@@ -278,7 +306,7 @@ function EmptyReport() {
       </h2>
       <ul className="mt-5 space-y-2.5">
         {emptyFacts.map((fact) => (
-          <li className="flex gap-3 text-[14px] leading-[1.6] text-muted-foreground" key={fact}>
+          <li className="flex gap-3 text-[14px] leading-[1.6] text-body-muted" key={fact}>
             <span
               className="mt-2 size-1 shrink-0 rounded-full bg-foreground/25"
               aria-hidden="true"

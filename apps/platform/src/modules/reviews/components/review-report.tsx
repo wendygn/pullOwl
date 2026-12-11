@@ -1,4 +1,4 @@
-import { Button } from "@pull-owl/ui";
+import { Alert, AlertDescription, AlertTitle, Button } from "@pull-owl/ui";
 import { useEffect, useState } from "react";
 import { reviewPrompt } from "../prompt";
 import type { Review, ReviewFinding, ReviewSeverity, ReviewStatus } from "../types";
@@ -27,8 +27,8 @@ export function ReviewReport({ review, onCancel, canceling = false }: ReviewRepo
   const reviewIsRunning = review.status === "queued" || review.status === "running";
 
   return (
-    <article className="overflow-hidden rounded-xl border border-foreground/10 bg-card">
-      <header className="flex flex-wrap items-start justify-between gap-3 border-b border-foreground/10 px-5 py-4 sm:px-6">
+    <article className="overflow-hidden rounded-xl border border-border bg-card">
+      <header className="flex flex-wrap items-start justify-between gap-3 border-b border-border px-5 py-4 sm:px-6">
         <div>
           <p className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
             Pull request
@@ -46,6 +46,7 @@ export function ReviewReport({ review, onCancel, canceling = false }: ReviewRepo
           {review.status === "succeeded" ? <CopyPromptButton review={review} /> : null}
           {reviewIsRunning && onCancel ? (
             <Button
+              className="h-11 px-3 sm:h-7"
               disabled={canceling}
               onClick={onCancel}
               size="sm"
@@ -60,9 +61,9 @@ export function ReviewReport({ review, onCancel, canceling = false }: ReviewRepo
 
       <div className="space-y-7 px-5 py-5 sm:px-6 sm:py-6">
         {reviewIsRunning ? (
-          <p className="flex items-center gap-2.5 text-[14px] text-muted-foreground">
+          <p className="flex items-center gap-2.5 text-[14px] text-body-muted">
             <span className="relative flex size-2" aria-hidden="true">
-              <span className="absolute inline-flex size-2 animate-ping rounded-full bg-primary/60" />
+              <span className="absolute inline-flex size-2 animate-ping rounded-full bg-primary/60 motion-reduce:animate-none" />
               <span className="relative inline-flex size-2 rounded-full bg-primary" />
             </span>
             Reading the pull request, <Elapsed since={review.createdAt} /> so far. Most reviews
@@ -71,15 +72,16 @@ export function ReviewReport({ review, onCancel, canceling = false }: ReviewRepo
         ) : null}
 
         {review.status === "canceled" ? (
-          <p className="text-[14px] text-muted-foreground">
+          <p className="text-[14px] text-body-muted">
             You canceled this review. Paste the pull request URL again to start a new one.
           </p>
         ) : null}
 
         {review.error ? (
-          <p className="rounded-lg bg-destructive/8 px-3 py-2.5 text-[13px] leading-5 text-destructive">
-            {review.error}
-          </p>
+          <Alert className="border-destructive/20 bg-destructive-tint" variant="destructive">
+            <AlertTitle>The review failed</AlertTitle>
+            <AlertDescription>{review.error}</AlertDescription>
+          </Alert>
         ) : null}
 
         {review.summary ? (
@@ -87,9 +89,7 @@ export function ReviewReport({ review, onCancel, canceling = false }: ReviewRepo
         ) : null}
 
         {review.status === "succeeded" && review.findings.length === 0 ? (
-          <p className="text-[14px] text-muted-foreground">
-            No problems found in the reviewed files.
-          </p>
+          <p className="text-[14px] text-body-muted">No problems found in the reviewed files.</p>
         ) : null}
 
         {severityOrder.map((severity) => {
@@ -124,7 +124,7 @@ export function ReviewReport({ review, onCancel, canceling = false }: ReviewRepo
             <ul className="mt-3 space-y-1.5 text-[13px] text-muted-foreground">
               {review.skippedFiles.map((file) => (
                 <li className="flex flex-wrap items-baseline gap-2" key={file.path}>
-                  <code className="font-mono text-[12px] text-foreground/80">{file.path}</code>
+                  <code className="font-mono text-[12px] text-foreground">{file.path}</code>
                   <span aria-hidden="true">·</span>
                   <span>{file.reason}</span>
                 </li>
@@ -175,7 +175,16 @@ function CopyPromptButton({ review }: { review: Review }) {
         {copied ? "Prompt copied to the clipboard." : ""}
       </span>
       {error ? (
-        <span className="max-w-[34ch] text-[12px] leading-4 text-destructive" role="alert">
+        <span
+          className="flex max-w-[34ch] items-start gap-1.5 text-[12px] leading-4 text-destructive"
+          role="alert"
+        >
+          <span
+            aria-hidden="true"
+            className="mt-px grid size-3.5 shrink-0 place-items-center rounded-full border border-current text-[9px] leading-none font-semibold"
+          >
+            !
+          </span>
           {error}
         </span>
       ) : null}
@@ -186,7 +195,7 @@ function CopyPromptButton({ review }: { review: Review }) {
 function FindingItem({ finding }: { finding: ReviewFinding }) {
   return (
     <li
-      className={`rounded-r-lg border-l-[3px] bg-muted/45 px-4 py-3.5 ${severityRail[finding.severity]}`}
+      className={`rounded-r-lg border-l-[3px] bg-background px-4 py-3.5 ${severityRail[finding.severity]}`}
     >
       <p className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-muted-foreground">
         <span>{finding.line === null ? finding.file : `${finding.file}:${finding.line}`}</span>
@@ -198,7 +207,7 @@ function FindingItem({ finding }: { finding: ReviewFinding }) {
         {finding.body}
       </p>
       {finding.suggestion ? (
-        <pre className="mt-3 overflow-x-auto rounded-md bg-background/70 p-3 font-mono text-[11.5px] leading-5 ring-1 ring-foreground/10">
+        <pre className="mt-3 overflow-x-auto rounded-md bg-card p-3 font-mono text-[11.5px] leading-5 ring-1 ring-border">
           <code>{finding.suggestion}</code>
         </pre>
       ) : null}
@@ -234,7 +243,7 @@ const statusLabel: Record<ReviewStatus, string> = {
 
 function StatusChip({ status }: { status: ReviewStatus }) {
   return (
-    <span className="inline-flex items-center rounded-full border border-foreground/15 px-2.5 py-1 font-mono text-[11px] text-muted-foreground">
+    <span className="inline-flex items-center rounded-full border border-border px-2.5 py-1 font-mono text-[11px] text-muted-foreground">
       {statusLabel[status]}
     </span>
   );

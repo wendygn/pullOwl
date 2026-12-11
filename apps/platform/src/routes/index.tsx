@@ -11,8 +11,14 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <div className="min-h-svh bg-background">
+      <a
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:border focus:border-border focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:shadow-sm"
+        href="#main"
+      >
+        Skip to content
+      </a>
       <SiteHeader />
-      <main>
+      <main id="main">
         <Hero />
         <Reports />
         <HowItWorks />
@@ -24,7 +30,7 @@ function Home() {
 
 function Hero() {
   return (
-    <section className="mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-6xl flex-col justify-center px-6 py-12 lg:py-14">
+    <section className="mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-7xl flex-col justify-center px-6 py-12 lg:py-14">
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12">
         <div className="lg:pt-2" data-enter>
           <p className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
@@ -33,7 +39,7 @@ function Hero() {
           <h1 className="mt-5 text-[40px] leading-[1.05] font-medium tracking-[-0.035em] text-balance sm:text-[50px] lg:text-[56px]">
             Pull request review for code that ships.
           </h1>
-          <p className="mt-6 max-w-[46ch] text-[17px] leading-[1.55] text-muted-foreground">
+          <p className="mt-6 max-w-[46ch] text-[17px] leading-[1.55] text-body-muted">
             Paste a public GitHub pull request URL. pullOwl reads the diff and reports what is
             dangerous, what needs a fix, and what is optional.
           </p>
@@ -51,11 +57,7 @@ function Hero() {
               How it works
             </a>
           </div>
-          <p
-            className="mt-6 flex items-center gap-2 text-[13px] text-muted-foreground"
-            data-enter="3"
-          >
-            <span className="size-1.5 rounded-full bg-approve" aria-hidden="true" />
+          <p className="mt-6 text-[13px] text-muted-foreground" data-enter="3">
             Most reviews finish in under a minute.
           </p>
         </div>
@@ -104,7 +106,7 @@ const reportRules = [
 function Reports() {
   return (
     <section
-      className="mx-auto flex min-h-svh w-full max-w-6xl scroll-mt-16 flex-col justify-center px-6 py-20"
+      className="mx-auto flex min-h-svh w-full max-w-7xl scroll-mt-16 flex-col justify-center px-6 py-20"
       id="reports"
     >
       <div className="max-w-[52ch]">
@@ -114,7 +116,7 @@ function Reports() {
         <h2 className="mt-4 text-[32px] leading-[1.12] font-medium tracking-[-0.03em] sm:text-[40px]">
           Three severities, one verdict.
         </h2>
-        <p className="mt-4 text-[16px] leading-[1.6] text-muted-foreground">
+        <p className="mt-4 text-[16px] leading-[1.6] text-body-muted">
           The report is written for the developer who has to act on it, not for the person who reads
           diffs for a living.
         </p>
@@ -124,14 +126,14 @@ function Reports() {
         {severities.map((severity) => (
           <li
             key={severity.tone}
-            className="flex flex-col rounded-xl border border-foreground/10 bg-card p-6 transition-transform duration-200 hover:-translate-y-0.5"
+            className="flex flex-col rounded-xl border border-border bg-card p-6 transition-transform duration-200 hover:-translate-y-0.5"
           >
             <span
               className={`h-0.5 w-10 rounded-full ${severityBar[severity.tone]}`}
               aria-hidden="true"
             />
             <h3 className="mt-5 text-[17px] font-medium">{severity.name}</h3>
-            <p className="mt-2 text-[14px] leading-[1.6] text-muted-foreground">{severity.line}</p>
+            <p className="mt-2 text-[14px] leading-[1.6] text-body-muted">{severity.line}</p>
             <p className="mt-auto pt-6 font-mono text-[11.5px] leading-5 text-muted-foreground">
               {severity.example}
             </p>
@@ -139,7 +141,7 @@ function Reports() {
         ))}
       </ul>
 
-      <dl className="mt-12 grid gap-px overflow-hidden rounded-xl border border-foreground/10 bg-foreground/10 sm:grid-cols-3">
+      <dl className="mt-12 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3">
         {reportRules.map((rule) => (
           <div className="bg-background px-6 py-5" key={rule.label}>
             <dt className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
@@ -180,7 +182,7 @@ const steps = [
 function HowItWorks() {
   return (
     <section
-      className="mx-auto flex min-h-svh w-full max-w-6xl scroll-mt-16 flex-col justify-center px-6 py-20"
+      className="mx-auto flex min-h-svh w-full max-w-7xl scroll-mt-16 flex-col justify-center px-6 py-20"
       id="how"
     >
       <div className="grid gap-14 lg:grid-cols-12">
@@ -191,7 +193,7 @@ function HowItWorks() {
           <h2 className="mt-4 text-[32px] leading-[1.12] font-medium tracking-[-0.03em] text-balance sm:text-[40px]">
             From a link to a verdict, in three steps.
           </h2>
-          <p className="mt-4 text-[16px] leading-[1.6] text-muted-foreground">
+          <p className="mt-4 text-[16px] leading-[1.6] text-body-muted">
             A review runs in the background. You stay on the page while it works.
           </p>
         </div>
@@ -200,13 +202,13 @@ function HowItWorks() {
           <ol>
             {steps.map((step, index) => (
               <li
-                className={`grid gap-4 py-8 sm:grid-cols-[56px_1fr] ${index === 0 ? "pt-0" : "border-t border-foreground/10"}`}
+                className={`grid gap-4 py-8 sm:grid-cols-[56px_1fr] ${index === 0 ? "pt-0" : "border-t border-border"}`}
                 key={step.number}
               >
                 <span className="font-mono text-[12px] text-muted-foreground">{step.number}</span>
                 <div>
                   <h3 className="text-[19px] font-medium tracking-[-0.01em]">{step.name}</h3>
-                  <p className="mt-2 max-w-[58ch] text-[15px] leading-[1.6] text-muted-foreground">
+                  <p className="mt-2 max-w-[58ch] text-[15px] leading-[1.6] text-body-muted">
                     {step.line}
                   </p>
                 </div>
@@ -214,7 +216,7 @@ function HowItWorks() {
             ))}
           </ol>
 
-          <dl className="mt-4 grid gap-px overflow-hidden rounded-xl border border-foreground/10 bg-foreground/10 sm:grid-cols-3">
+          <dl className="mt-4 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3">
             {reviewStates.map((state) => (
               <div className="bg-background px-5 py-4" key={state.name}>
                 <dt className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
@@ -232,10 +234,10 @@ function HowItWorks() {
 
 function Close() {
   return (
-    <section className="flex min-h-svh flex-col bg-foreground text-background">
-      <div className="mx-auto flex flex-1 flex-col justify-center gap-8 px-6 py-24 sm:flex-row sm:items-end sm:justify-between">
+    <section className="flex min-h-svh flex-col bg-ink text-on-ink">
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center gap-8 px-6 py-24 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-[560px]">
-          <p className="font-mono text-[11px] tracking-[0.14em] text-background/50 uppercase">
+          <p className="font-mono text-[11px] tracking-[0.14em] text-on-ink-muted uppercase">
             Start
           </p>
           <h2 className="mt-4 text-[36px] leading-[1.08] font-medium tracking-[-0.035em] text-balance sm:text-[48px]">
@@ -243,11 +245,11 @@ function Close() {
           </h2>
         </div>
         <div className="space-y-4">
-          <p className="max-w-[34ch] text-[15px] leading-[1.6] text-background/70">
+          <p className="max-w-[34ch] text-[15px] leading-[1.6] text-on-ink-muted">
             Create an account, paste a URL, and read the report. Nothing to install.
           </p>
           <Link
-            className={`${buttonVariants()} h-11 px-5 text-sm transition-transform hover:-translate-y-px active:translate-y-px`}
+            className={`${buttonVariants()} h-11 w-full px-5 text-sm transition-transform hover:-translate-y-px active:translate-y-px sm:w-auto`}
             to="/signup"
           >
             Create an account
