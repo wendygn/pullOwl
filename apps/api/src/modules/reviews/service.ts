@@ -1,5 +1,5 @@
 import { db, reviews } from "@pull-owl/db";
-import { and, desc, eq, inArray } from "drizzle-orm";
+import { and, desc, eq, inArray, lt, or } from "drizzle-orm";
 import { cancelReviewJob, enqueueReview } from "./queue.js";
 import { parsePullRequestUrl } from "./schema.js";
 
@@ -45,13 +45,36 @@ export async function createReview(input: { userId: string; prUrl: string }) {
   return review;
 }
 
-export function listReviews(userId: string) {
-  return db
+export type ReviewCursor = { createdAt: Date; id: string };
+
+export async function listReviews(
+  userId: string,
+  options: { limit: number; cursor: ReviewCursor | null },
+) {
+  const { limit, cursor } = options;
+  const olderThan = cursor
+    ? or(
+        lt(reviews.createdAt, cursor.createdAt),
+        and(eq(reviews.createdAt, cursor.createdAt), lt(reviews.id, cursor.id)),
+      )
+    : undefined;
+  const scope = eq(reviews.userId, userId);
+
+  // One row past the page tells us whether a next page exists without counting.
+  const rows = await db
     .select()
     .from(reviews)
-    .where(eq(reviews.userId, userId))
-    .orderBy(desc(reviews.createdAt))
-    .limit(50);
+    .where(olderThan ? and(scope, olderThan) : scope)
+    .orderBy(desc(reviews.createdAt), desc(reviews.id))
+    .limit(limit + 1);
+
+  const items = rows.slice(0, limit);
+  const last = items.at(-1);
+
+  return {
+    items,
+    nextCursor: rows.length > limit && last ? { createdAt: last.createdAt, id: last.id } : null,
+  };
 }
 
 export async function getReview(userId: string, reviewId: string) {

@@ -2,6 +2,10 @@ import type { Review } from "./types";
 
 const apiUrl = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
 
+export type ReviewCursor = { createdAt: string; id: string };
+
+export type ReviewPage = { items: Review[]; nextCursor: ReviewCursor | null };
+
 export function requestReview(prUrl: string) {
   return send<Review>("/api/reviews", {
     method: "POST",
@@ -9,8 +13,17 @@ export function requestReview(prUrl: string) {
   });
 }
 
-export function fetchReviews() {
-  return send<Review[]>("/api/reviews");
+export function fetchReviews(
+  options: { limit: number; cursor?: ReviewCursor | null } = { limit: 10 },
+) {
+  const params = new URLSearchParams({ limit: String(options.limit) });
+
+  if (options.cursor) {
+    params.set("before", options.cursor.createdAt);
+    params.set("beforeId", options.cursor.id);
+  }
+
+  return send<ReviewPage>(`/api/reviews?${params.toString()}`);
 }
 
 export function fetchReview(reviewId: string) {
