@@ -157,7 +157,7 @@ function HistoryList({ loading, reviews }: { loading: boolean; reviews: Review[]
             <Link
               className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3.5 transition-colors hover:bg-muted/60 sm:grid-cols-[minmax(0,1fr)_140px_120px]"
               params={{ reviewId: item.id }}
-              to="/reviews/$reviewId"
+              to="/reviews/history/$reviewId"
             >
               <span className="min-w-0">
                 <span className="block truncate text-[13.5px]">

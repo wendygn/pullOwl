@@ -22,7 +22,10 @@ export function ReviewsShell({ children }: { children: ReactNode }) {
       <div className="min-h-svh bg-background">
         <AppHeader />
         <main className="mx-auto w-full max-w-6xl px-6">
-          <div className="mx-auto flex min-h-[70svh] max-w-[460px] flex-col justify-center" data-enter>
+          <div
+            className="mx-auto flex min-h-[70svh] max-w-[460px] flex-col justify-center"
+            data-enter
+          >
             <div className="rounded-2xl border border-foreground/10 bg-card p-6 sm:p-8">
               <h1 className="text-[24px] leading-[1.15] font-medium tracking-[-0.03em]">
                 Sign in to review pull requests

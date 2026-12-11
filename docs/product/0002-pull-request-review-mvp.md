@@ -18,7 +18,7 @@ must say which changed files were not reviewed.
 - Every review is stored and listed, so a user can return to earlier reports. The workspace shows
   the six most recent; a history page lists them ten at a time, newest first.
 - Each report has its own URL, so a refresh, the back button, and a shared link all open the same
-  report.
+  report. A report opened from the history page shows the report alone, without the request form.
 - A user can cancel a review that is queued or running. A cancelled review stops, keeps the
   partial work out of the report, and is listed as cancelled.
 - When a pull request is too large for one review, the reviewed files are reported and the rest

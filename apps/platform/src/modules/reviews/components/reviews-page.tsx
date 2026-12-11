@@ -1,14 +1,14 @@
 import { Button, buttonVariants, Input, Spinner } from "@pull-owl/ui";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { type FormEvent, useEffect, useState } from "react";
-import { cancelReview, fetchReview, fetchReviews, requestReview } from "../client";
-import { formatReviewDate, errorMessage } from "../format";
+import { fetchReviews, requestReview } from "../client";
+import { errorMessage, formatReviewDate } from "../format";
+import { useReview } from "../hooks/use-review";
 import type { Review } from "../types";
 import { ReviewReport } from "./review-report";
 import { ReviewsShell } from "./reviews-shell";
 import { ReviewStatusLabel } from "./review-status";
 
-const pollIntervalMs = 2000;
 const sidebarReviewCount = 6;
 
 export function ReviewsPage({ reviewId }: { reviewId?: string | undefined }) {
@@ -22,19 +22,18 @@ export function ReviewsPage({ reviewId }: { reviewId?: string | undefined }) {
 function ReviewsWorkspace({ reviewId }: { reviewId?: string | undefined }) {
   const navigate = useNavigate();
   const [prUrl, setPrUrl] = useState("");
-  const [review, setReview] = useState<Review | null>(null);
-  const [missingReviewId, setMissingReviewId] = useState<string | null>(null);
   const [history, setHistory] = useState<Review[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
-  const [canceling, setCanceling] = useState(false);
-  // Guarded by id so a review fetched for the previous URL never flashes under a new one.
-  const openReview = review?.id === reviewId ? review : null;
-  const reviewMissing = missingReviewId === reviewId;
-  const reviewLoading = reviewId !== undefined && openReview === null && !reviewMissing;
-  const reviewIsRunning =
-    openReview !== null && (openReview.status === "queued" || openReview.status === "running");
-  const sidebarReviews = withOpenReview(history, openReview);
+  const {
+    review,
+    loading: reviewLoading,
+    missing: reviewMissing,
+    running: reviewIsRunning,
+    canceling,
+    cancel,
+  } = useReview(reviewId);
+  const sidebarReviews = withOpenReview(history, review);
 
   useEffect(() => {
     let cancelled = false;
@@ -51,42 +50,6 @@ function ReviewsWorkspace({ reviewId }: { reviewId?: string | undefined }) {
       cancelled = true;
     };
   }, []);
-
-  useEffect(() => {
-    if (!reviewId) return;
-
-    let cancelled = false;
-
-    setMissingReviewId(null);
-
-    void fetchReview(reviewId)
-      .then((fetched) => {
-        if (cancelled) return;
-
-        setReview(fetched);
-      })
-      .catch(() => {
-        if (cancelled) return;
-
-        setMissingReviewId(reviewId);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [reviewId]);
-
-  useEffect(() => {
-    if (!reviewId || !reviewIsRunning) return;
-
-    const timer = setInterval(() => {
-      void fetchReview(reviewId)
-        .then((updated) => setReview(updated))
-        .catch(() => undefined);
-    }, pollIntervalMs);
-
-    return () => clearInterval(timer);
-  }, [reviewId, reviewIsRunning]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -105,17 +68,12 @@ function ReviewsWorkspace({ reviewId }: { reviewId?: string | undefined }) {
   }
 
   async function handleCancel() {
-    if (!reviewId) return;
-
-    setCanceling(true);
     setError(null);
 
     try {
-      setReview(await cancelReview(reviewId));
+      await cancel();
     } catch (cancelError) {
       setError(errorMessage(cancelError));
-    } finally {
-      setCanceling(false);
     }
   }
 
@@ -179,7 +137,7 @@ function ReviewsWorkspace({ reviewId }: { reviewId?: string | undefined }) {
           <ReportArea
             canceling={canceling}
             onCancel={handleCancel}
-            review={openReview}
+            review={review}
             reviewLoading={reviewLoading}
             reviewMissing={reviewMissing}
           />
@@ -197,7 +155,7 @@ function ReviewsWorkspace({ reviewId }: { reviewId?: string | undefined }) {
             <>
               <ul className="mt-3 overflow-hidden rounded-xl border border-foreground/10 bg-card">
                 {sidebarReviews.map((item) => {
-                  const active = item.id === openReview?.id;
+                  const active = item.id === review?.id;
 
                   return (
                     <li
@@ -207,6 +165,7 @@ function ReviewsWorkspace({ reviewId }: { reviewId?: string | undefined }) {
                       <Link
                         className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-muted/60"
                         params={{ reviewId: item.id }}
+                        resetScroll={false}
                         to="/reviews/$reviewId"
                       >
                         <span className="min-w-0">
