@@ -26,6 +26,9 @@ export const createReviewSchema = z.object({
 
 export const reviewIdSchema = z.object({ id: z.uuid() });
 
+/** One review and a batch take the same route, so the ids are always a list. */
+export const deleteReviewsSchema = z.object({ ids: z.array(z.uuid()).min(1).max(50) });
+
 /**
  * `before` and `beforeId` are the keyset of the last review on the previous page, so a review
  * created between two requests can neither duplicate nor skip one at the page boundary.

@@ -2,19 +2,18 @@ import { rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { reviewPullRequest } from "@pull-owl/agents";
-import { db, reviews } from "@pull-owl/db";
+import { db, reviews, type ReviewStatus } from "@pull-owl/db";
 import { and, eq, ne } from "drizzle-orm";
 import { checkoutPullRequest, fetchPullRequestDiff } from "./github.js";
 
-/** How often a running review checks whether the user cancelled it. */
+/** How often a running review checks whether the user cancelled or deleted it. */
 const cancelPollMs = 2000;
 
 export async function processReview(reviewId: string) {
   const [review] = await db.select().from(reviews).where(eq(reviews.id, reviewId));
 
-  if (!review) {
-    throw new Error(`Review ${reviewId} does not exist.`);
-  }
+  // The user deleted the review before a worker picked it up, so there is nothing left to run.
+  if (!review) return;
 
   if (review.status === "canceled") return;
 
@@ -30,11 +29,11 @@ export async function processReview(reviewId: string) {
   const cancellation = new AbortController();
 
   // BullMQ cannot stop a job that is already running, so the worker watches the status the
-  // cancel request writes and aborts the agent run itself.
+  // cancel request writes, or the missing row a delete leaves, and aborts the agent run itself.
   const timer = setInterval(() => {
     void readStatus(review.id)
       .then((status) => {
-        if (status === "canceled") cancellation.abort();
+        if (isStopped(status)) cancellation.abort();
       })
       .catch(() => undefined);
   }, cancelPollMs);
@@ -45,7 +44,7 @@ export async function processReview(reviewId: string) {
     const diff = await fetchPullRequestDiff(ref);
     const headSha = await checkoutPullRequest(ref, repoDirectory, diff);
 
-    if ((await readStatus(review.id)) === "canceled") return;
+    if (isStopped(await readStatus(review.id))) return;
 
     const run = await reviewPullRequest({
       ref,
@@ -69,7 +68,7 @@ export async function processReview(reviewId: string) {
       })
       .where(and(eq(reviews.id, review.id), ne(reviews.status, "canceled")));
   } catch (error) {
-    if ((await readStatus(review.id)) === "canceled") return;
+    if (isStopped(await readStatus(review.id))) return;
 
     await db
       .update(reviews)
@@ -90,6 +89,11 @@ async function readStatus(reviewId: string) {
     .where(eq(reviews.id, reviewId));
 
   return review?.status;
+}
+
+/** A canceled review and a deleted one both stop the run; a deleted review has no row left. */
+function isStopped(status: ReviewStatus | undefined) {
+  return status === undefined || status === "canceled";
 }
 
 function errorMessage(error: unknown) {

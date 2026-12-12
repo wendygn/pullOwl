@@ -13,7 +13,7 @@ app.use(
   cors({
     origin: process.env.WEB_URL ?? "http://localhost:5173",
     allowHeaders: ["Content-Type", "Authorization"],
-    allowMethods: ["GET", "POST", "OPTIONS"],
+    allowMethods: ["GET", "POST", "DELETE", "OPTIONS"],
     credentials: true,
   }),
 );
