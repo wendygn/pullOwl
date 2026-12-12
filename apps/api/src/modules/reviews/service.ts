@@ -77,6 +77,27 @@ export async function listReviews(
   };
 }
 
+/**
+ * Deletes the reviews the user owns and returns the ids that went away. An id the user does not
+ * own removes no row, so a foreign review looks the same as a missing one.
+ */
+export async function deleteReviews(userId: string, reviewIds: string[]) {
+  const removed = await db
+    .delete(reviews)
+    .where(and(eq(reviews.userId, userId), inArray(reviews.id, reviewIds)))
+    .returning({ id: reviews.id, status: reviews.status });
+
+  // A queued job still waits in Redis; dropping it keeps the worker from opening a review that
+  // no longer exists. A running job is locked, and the worker stops when its next poll finds no row.
+  await Promise.all(
+    removed
+      .filter((review) => review.status === "queued")
+      .map((review) => cancelReviewJob(review.id).catch(() => undefined)),
+  );
+
+  return removed.map((review) => review.id);
+}
+
 export async function getReview(userId: string, reviewId: string) {
   const [review] = await db
     .select()

@@ -1,8 +1,13 @@
 import { zValidator } from "@hono/zod-validator";
 import { Hono } from "hono";
 import { getSessionUser } from "../auth/session.js";
-import { cancelReview, createReview, getReview, listReviews } from "./service.js";
-import { createReviewSchema, listReviewsSchema, reviewIdSchema } from "./schema.js";
+import { cancelReview, createReview, deleteReviews, getReview, listReviews } from "./service.js";
+import {
+  createReviewSchema,
+  deleteReviewsSchema,
+  listReviewsSchema,
+  reviewIdSchema,
+} from "./schema.js";
 
 export const reviewsRouter = new Hono();
 
@@ -33,6 +38,16 @@ reviewsRouter.get("/", zValidator("query", listReviewsSchema), async (c) => {
   const cursor = before && beforeId ? { createdAt: before, id: beforeId } : null;
 
   return c.json(await listReviews(user.id, { limit, cursor }));
+});
+
+reviewsRouter.delete("/", zValidator("json", deleteReviewsSchema), async (c) => {
+  const user = await getSessionUser(c);
+
+  if (!user) {
+    return c.json({ error: "Sign in to delete reviews." }, 401);
+  }
+
+  return c.json({ deleted: await deleteReviews(user.id, c.req.valid("json").ids) });
 });
 
 reviewsRouter.get("/:id", zValidator("param", reviewIdSchema), async (c) => {

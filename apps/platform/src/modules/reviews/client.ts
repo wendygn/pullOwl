@@ -34,6 +34,14 @@ export function cancelReview(reviewId: string) {
   return send<Review>(`/api/reviews/${reviewId}/cancel`, { method: "POST" });
 }
 
+/** Returns the ids the server removed; an id the user does not own comes back missing. */
+export function deleteReviews(ids: string[]) {
+  return send<{ deleted: string[] }>("/api/reviews", {
+    method: "DELETE",
+    body: JSON.stringify({ ids }),
+  });
+}
+
 async function send<T>(path: string, init: RequestInit = {}): Promise<T> {
   const response = await fetch(`${apiUrl}${path}`, {
     ...init,
