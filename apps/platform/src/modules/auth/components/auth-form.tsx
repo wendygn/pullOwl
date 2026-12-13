@@ -1,6 +1,6 @@
-import { Alert, AlertDescription, AlertTitle, Button, Input, Label } from "@pull-owl/ui";
+import { Alert, AlertDescription, AlertTitle, Button, Input, Label, Spinner } from "@pull-owl/ui";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useEffect, useState } from "react";
 import { Wordmark } from "../../marketing/components/wordmark";
 import { authClient } from "../client";
 
@@ -17,6 +17,15 @@ export function AuthForm({ mode }: AuthFormProps) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const actionLabel = isSignUp ? "Create account" : "Sign in";
+  const { data: session, isPending: sessionPending } = authClient.useSession();
+
+  // A signed-in visitor can still land here from a stale link, so the form is replaced
+  // by the workspace instead of asking for credentials a second time.
+  useEffect(() => {
+    if (!session) return;
+
+    void navigate({ to: "/reviews", replace: true });
+  }, [navigate, session]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -40,6 +49,14 @@ export function AuthForm({ mode }: AuthFormProps) {
     } finally {
       setPending(false);
     }
+  }
+
+  if (sessionPending || session) {
+    return (
+      <main className="grid min-h-svh place-items-center" id="main">
+        <Spinner />
+      </main>
+    );
   }
 
   return (
