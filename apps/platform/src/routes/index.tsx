@@ -1,5 +1,6 @@
 import { buttonVariants } from "@pull-owl/ui";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useSession } from "../modules/auth/hooks/use-session";
 import { ReviewWindow } from "../modules/marketing/components/review-window";
 import { SiteFooter } from "../modules/marketing/components/site-footer";
 import { SiteHeader } from "../modules/marketing/components/site-header";
@@ -233,6 +234,9 @@ function HowItWorks() {
 }
 
 function Close() {
+  const { session, isPending } = useSession();
+  const signedIn = !isPending && Boolean(session);
+
   return (
     <section className="flex min-h-svh flex-col bg-ink text-on-ink">
       <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center gap-8 px-6 py-24 sm:flex-row sm:items-end sm:justify-between">
@@ -246,13 +250,15 @@ function Close() {
         </div>
         <div className="space-y-4">
           <p className="max-w-[34ch] text-[15px] leading-[1.6] text-on-ink-muted">
-            Create an account, paste a URL, and read the report. Nothing to install.
+            {signedIn
+              ? "Paste a URL and read the report. Your earlier reviews are still in the list."
+              : "Create an account, paste a URL, and read the report. Nothing to install."}
           </p>
           <Link
             className={`${buttonVariants()} h-11 w-full px-5 text-sm transition-transform hover:-translate-y-px active:translate-y-px sm:w-auto`}
-            to="/signup"
+            to={signedIn ? "/reviews" : "/signup"}
           >
-            Create an account
+            {signedIn ? "Review a pull request" : "Create an account"}
           </Link>
         </div>
       </div>
