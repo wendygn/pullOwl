@@ -27,9 +27,10 @@ const categorySchema = z.enum([
  */
 export function createReviewTools(input: {
   repoDirectory: string;
+  previousFindingCount?: number;
   capture: (review: SubmittedReview) => void;
 }) {
-  const { repoDirectory, capture } = input;
+  const { repoDirectory, previousFindingCount = 0, capture } = input;
 
   const readFileTool = createTool({
     name: "read_file",
@@ -130,6 +131,7 @@ export function createReviewTools(input: {
           }),
         )
         .default([]),
+      findingVerifications: createFindingVerificationsSchema(previousFindingCount),
       skippedFiles: z
         .array(z.object({ path: z.string().min(1), reason: z.string().min(1) }))
         .default([]),
@@ -142,6 +144,34 @@ export function createReviewTools(input: {
   });
 
   return [readFileTool, grepTool, listFilesTool, submitReviewTool];
+}
+
+export function createFindingVerificationsSchema(previousFindingCount: number) {
+  return z
+    .array(
+      z.object({
+        findingIndex: z.number().int().min(0),
+        status: z.enum(["fixed", "still_present", "uncertain"]),
+        explanation: z.string().min(1),
+      }),
+    )
+    .default([])
+    .superRefine((verifications, context) => {
+      const indexes = new Set(verifications.map((verification) => verification.findingIndex));
+      const complete =
+        verifications.length === previousFindingCount &&
+        indexes.size === previousFindingCount &&
+        verifications.every((verification) => verification.findingIndex < previousFindingCount);
+
+      if (!complete) {
+        const expectation =
+          previousFindingCount === 0
+            ? "Leave findingVerifications empty when there are no previous findings."
+            : `Submit exactly one verification for every previous finding index from 0 to ${previousFindingCount - 1}.`;
+
+        context.addIssue({ code: "custom", message: expectation });
+      }
+    });
 }
 
 function resolveInsideRepository(repoDirectory: string, path: string) {

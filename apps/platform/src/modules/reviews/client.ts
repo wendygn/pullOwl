@@ -6,6 +6,8 @@ export type ReviewCursor = { createdAt: string; id: string };
 
 export type ReviewPage = { items: Review[]; nextCursor: ReviewCursor | null };
 
+export type ReReviewResponse = { review: Review; created: boolean };
+
 export function requestReview(prUrl: string) {
   return send<Review>("/api/reviews", {
     method: "POST",
@@ -32,6 +34,10 @@ export function fetchReview(reviewId: string) {
 
 export function cancelReview(reviewId: string) {
   return send<Review>(`/api/reviews/${reviewId}/cancel`, { method: "POST" });
+}
+
+export function requestReReview(reviewId: string) {
+  return send<ReReviewResponse>(`/api/reviews/${reviewId}/re-review`, { method: "POST" });
 }
 
 /** Returns the ids the server removed; an id the user does not own comes back missing. */

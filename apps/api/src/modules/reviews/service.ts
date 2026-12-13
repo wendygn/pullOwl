@@ -1,5 +1,6 @@
 import { db, reviews } from "@pull-owl/db";
 import { and, desc, eq, inArray, lt, or } from "drizzle-orm";
+import { fetchLatestPullRequestHead } from "./github.js";
 import { cancelReviewJob, enqueueReview } from "./queue.js";
 import { parsePullRequestUrl } from "./schema.js";
 
@@ -12,16 +13,44 @@ export async function createReview(input: { userId: string; prUrl: string }) {
     );
   }
 
-  const [review] = await db
-    .insert(reviews)
-    .values({
-      userId: input.userId,
-      prUrl: input.prUrl,
-      owner: location.owner,
-      repo: location.repo,
-      pullNumber: location.pullNumber,
-    })
-    .returning();
+  return startReview({
+    userId: input.userId,
+    prUrl: input.prUrl,
+    owner: location.owner,
+    repo: location.repo,
+    pullNumber: location.pullNumber,
+  });
+}
+
+export async function reReview(userId: string, reviewId: string) {
+  const previous = await getReview(userId, reviewId);
+
+  if (!previous) return null;
+
+  if (previous.status !== "succeeded" || !previous.headSha) {
+    return { error: "Only a finished review with a reviewed commit can be re-reviewed." };
+  }
+
+  const latestHeadSha = await fetchLatestPullRequestHead(previous);
+
+  if (latestHeadSha === previous.headSha) {
+    return { review: previous, created: false as const };
+  }
+
+  const review = await startReview({
+    userId,
+    prUrl: previous.prUrl,
+    owner: previous.owner,
+    repo: previous.repo,
+    pullNumber: previous.pullNumber,
+    previousReviewId: previous.id,
+  });
+
+  return { review, created: true as const };
+}
+
+async function startReview(values: typeof reviews.$inferInsert) {
+  const [review] = await db.insert(reviews).values(values).returning();
 
   if (!review) {
     throw new Error("The review could not be stored.");
@@ -104,7 +133,16 @@ export async function getReview(userId: string, reviewId: string) {
     .from(reviews)
     .where(and(eq(reviews.id, reviewId), eq(reviews.userId, userId)));
 
-  return review ?? null;
+  if (!review) return null;
+
+  const [nextReview] = await db
+    .select({ id: reviews.id })
+    .from(reviews)
+    .where(and(eq(reviews.previousReviewId, review.id), eq(reviews.userId, userId)))
+    .orderBy(desc(reviews.createdAt), desc(reviews.id))
+    .limit(1);
+
+  return { ...review, nextReviewId: nextReview?.id ?? null };
 }
 
 /** Returns null for a review the user does not own, so a missing review and a foreign one look alike. */

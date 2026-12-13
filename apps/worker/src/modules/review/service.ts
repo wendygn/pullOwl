@@ -17,6 +17,14 @@ export async function processReview(reviewId: string) {
 
   if (review.status === "canceled") return;
 
+  const previousReview = review.previousReviewId
+    ? await db
+        .select({ headSha: reviews.headSha, findings: reviews.findings })
+        .from(reviews)
+        .where(eq(reviews.id, review.previousReviewId))
+        .then((rows) => rows[0])
+    : undefined;
+
   // A cancel can land between the read above and this update, so the update refuses to
   // resurrect a review the user already stopped.
   await db
@@ -52,6 +60,7 @@ export async function processReview(reviewId: string) {
       headSha,
       diff,
       repoDirectory,
+      previousReview,
       signal: cancellation.signal,
     });
 
@@ -63,6 +72,7 @@ export async function processReview(reviewId: string) {
         verdict: run.review.verdict,
         summary: run.review.summary,
         findings: run.review.findings,
+        findingVerifications: run.findingVerifications,
         skippedFiles: run.skippedFiles,
         completedAt: new Date(),
       })

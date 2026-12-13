@@ -33,6 +33,8 @@ function ReviewsWorkspace({ reviewId }: { reviewId?: string | undefined }) {
   const [history, setHistory] = useState<Review[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [cancelError, setCancelError] = useState<string | null>(null);
+  const [reReviewError, setReReviewError] = useState<string | null>(null);
+  const [reReviewMessage, setReReviewMessage] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const {
     review,
@@ -41,6 +43,8 @@ function ReviewsWorkspace({ reviewId }: { reviewId?: string | undefined }) {
     running: reviewIsRunning,
     canceling,
     cancel,
+    reReviewing,
+    reReview,
   } = useReview(reviewId);
   const sidebarReviews = withOpenReview(history, review);
 
@@ -83,6 +87,30 @@ function ReviewsWorkspace({ reviewId }: { reviewId?: string | undefined }) {
       await cancel();
     } catch (cancelFailure) {
       setCancelError(errorMessage(cancelFailure));
+    }
+  }
+
+  async function handleReReview() {
+    setReReviewError(null);
+    setReReviewMessage(null);
+
+    try {
+      const result = await reReview();
+
+      if (!result) return;
+
+      if (result.created) {
+        await navigate({
+          to: "/reviews/$reviewId",
+          params: { reviewId: result.review.id },
+        });
+      } else {
+        setReReviewMessage(
+          `This pull request is still at commit ${result.review.headSha?.slice(0, 12) ?? "the reviewed commit"}. There is nothing new to review.`,
+        );
+      }
+    } catch (reReviewFailure) {
+      setReReviewError(errorMessage(reReviewFailure));
     }
   }
 
@@ -157,11 +185,27 @@ function ReviewsWorkspace({ reviewId }: { reviewId?: string | undefined }) {
         </Alert>
       ) : null}
 
+      {reReviewError ? (
+        <Alert className="mt-6 border-destructive/20 bg-destructive-tint" variant="destructive">
+          <AlertTitle>Could not re-review the pull request</AlertTitle>
+          <AlertDescription>{reReviewError}</AlertDescription>
+        </Alert>
+      ) : null}
+
+      {reReviewMessage ? (
+        <Alert className="mt-6">
+          <AlertTitle>Already up to date</AlertTitle>
+          <AlertDescription>{reReviewMessage}</AlertDescription>
+        </Alert>
+      ) : null}
+
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_308px]">
         <div className="min-w-0">
           <ReportArea
             canceling={canceling}
             onCancel={handleCancel}
+            onReReview={handleReReview}
+            reReviewing={reReviewing}
             review={review}
             reviewLoading={reviewLoading}
             reviewMissing={reviewMissing}
@@ -245,6 +289,8 @@ type ReportAreaProps = {
   reviewMissing: boolean;
   canceling: boolean;
   onCancel: () => void;
+  onReReview: () => void;
+  reReviewing: boolean;
 };
 
 function ReportArea({
@@ -253,9 +299,19 @@ function ReportArea({
   reviewMissing,
   canceling,
   onCancel,
+  onReReview,
+  reReviewing,
 }: ReportAreaProps) {
   if (review) {
-    return <ReviewReport canceling={canceling} onCancel={onCancel} review={review} />;
+    return (
+      <ReviewReport
+        canceling={canceling}
+        onCancel={onCancel}
+        onReReview={onReReview}
+        reReviewing={reReviewing}
+        review={review}
+      />
+    );
   }
 
   if (reviewLoading) {

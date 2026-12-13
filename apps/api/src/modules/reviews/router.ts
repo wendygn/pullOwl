@@ -1,7 +1,14 @@
 import { zValidator } from "@hono/zod-validator";
 import { Hono } from "hono";
 import { getSessionUser } from "../auth/session.js";
-import { cancelReview, createReview, deleteReviews, getReview, listReviews } from "./service.js";
+import {
+  cancelReview,
+  createReview,
+  deleteReviews,
+  getReview,
+  listReviews,
+  reReview,
+} from "./service.js";
 import {
   createReviewSchema,
   deleteReviewsSchema,
@@ -64,6 +71,30 @@ reviewsRouter.get("/:id", zValidator("param", reviewIdSchema), async (c) => {
   }
 
   return c.json(review);
+});
+
+reviewsRouter.post("/:id/re-review", zValidator("param", reviewIdSchema), async (c) => {
+  const user = await getSessionUser(c);
+
+  if (!user) {
+    return c.json({ error: "Sign in to re-review this pull request." }, 401);
+  }
+
+  try {
+    const result = await reReview(user.id, c.req.valid("param").id);
+
+    if (!result) {
+      return c.json({ error: "Review not found." }, 404);
+    }
+
+    if ("error" in result) {
+      return c.json({ error: result.error }, 409);
+    }
+
+    return result.created ? c.json(result, 201) : c.json(result, 200);
+  } catch (error) {
+    return c.json({ error: error instanceof Error ? error.message : String(error) }, 500);
+  }
 });
 
 reviewsRouter.post("/:id/cancel", zValidator("param", reviewIdSchema), async (c) => {

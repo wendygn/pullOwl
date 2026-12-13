@@ -20,6 +20,8 @@ must say which changed files were not reviewed.
   deletes reviews, as recorded in `0004-delete-reviews-from-the-history.md`.
 - Each report has its own URL, so a refresh, the back button, and a shared link all open the same
   report. A report opened from the history page shows the report alone, without the request form.
+- A finished review can be re-reviewed after the pull request changes, including verification of
+  its earlier findings, as recorded in `0005-re-review-latest-pull-request-changes.md`.
 - A user can cancel a review that is queued or running. A cancelled review stops, keeps the
   partial work out of the report, and is listed as cancelled.
 - When a pull request is too large for one review, the reviewed files are reported and the rest

@@ -16,12 +16,13 @@ const maxTurns = 75;
  * because both need network access to GitHub.
  */
 export async function reviewPullRequest(input: ReviewPullRequestInput): Promise<ReviewRun> {
-  const { ref, prUrl, headSha, diff, repoDirectory, signal } = input;
+  const { ref, prUrl, headSha, diff, repoDirectory, previousReview, signal } = input;
   const selected = selectReviewedDiff(diff);
   const captured: { review?: SubmittedReview } = {};
 
   const tools = createReviewTools({
     repoDirectory,
+    previousFindingCount: previousReview?.findings.length ?? 0,
     capture: (submitted) => {
       captured.review = submitted;
     },
@@ -35,6 +36,7 @@ export async function reviewPullRequest(input: ReviewPullRequestInput): Promise<
       includedFiles: selected.includedFiles,
       skippedFiles: selected.skippedFiles,
       diff: selected.diff,
+      previousReview,
     }),
     tools,
     maxTurns,
@@ -46,8 +48,23 @@ export async function reviewPullRequest(input: ReviewPullRequestInput): Promise<
     throw new Error("The reviewer finished without submitting a review.");
   }
 
+  const findingVerifications = captured.review.findingVerifications.map((verification) => {
+    const finding = previousReview?.findings[verification.findingIndex];
+
+    if (!finding) {
+      throw new Error(`The reviewer verified unknown finding ${verification.findingIndex}.`);
+    }
+
+    return {
+      finding,
+      status: verification.status,
+      explanation: verification.explanation,
+    };
+  });
+
   return {
     review: captured.review,
+    findingVerifications,
     includedFiles: selected.includedFiles,
     skippedFiles: mergeSkippedFiles(selected.skippedFiles, captured.review.skippedFiles),
     outcome,

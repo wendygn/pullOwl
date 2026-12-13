@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { cancelReview, fetchReview } from "../client";
+import { cancelReview, fetchReview, requestReReview } from "../client";
 import type { Review } from "../types";
 
 const pollIntervalMs = 2000;
@@ -12,6 +12,7 @@ export function useReview(reviewId: string | undefined) {
   const [review, setReview] = useState<Review | null>(null);
   const [missingReviewId, setMissingReviewId] = useState<string | null>(null);
   const [canceling, setCanceling] = useState(false);
+  const [reReviewing, setReReviewing] = useState(false);
   const openReview = review?.id === reviewId ? review : null;
   const missing = reviewId !== undefined && missingReviewId === reviewId;
   const loading = reviewId !== undefined && openReview === null && !missing;
@@ -66,5 +67,30 @@ export function useReview(reviewId: string | undefined) {
     }
   }
 
-  return { review: openReview, loading, missing, running, canceling, cancel };
+  async function reReview() {
+    if (!reviewId) return;
+
+    setReReviewing(true);
+
+    try {
+      const result = await requestReReview(reviewId);
+
+      if (!result.created) setReview(result.review);
+
+      return result;
+    } finally {
+      setReReviewing(false);
+    }
+  }
+
+  return {
+    review: openReview,
+    loading,
+    missing,
+    running,
+    canceling,
+    cancel,
+    reReviewing,
+    reReview,
+  };
 }
