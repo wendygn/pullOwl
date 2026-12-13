@@ -1,5 +1,10 @@
 import type { AgentOptions, AgentOutcome, AgentPrompt, MemoryScope } from "@anvia/core";
-import type { ReviewFinding, SkippedFile } from "@pull-owl/db";
+import type {
+  FindingVerification,
+  FindingVerificationStatus,
+  ReviewFinding,
+  SkippedFile,
+} from "@pull-owl/db";
 
 export type RunAgentOptions = {
   prompt: AgentPrompt;
@@ -18,10 +23,18 @@ export type PullRequestRef = {
   pullNumber: number;
 };
 
+export type SubmittedFindingVerification = {
+  /** Zero-based position in the previous review's findings, which keeps the submission compact. */
+  findingIndex: number;
+  status: FindingVerificationStatus;
+  explanation: string;
+};
+
 export type SubmittedReview = {
   summary: string;
   verdict: "approve" | "needs_changes";
   findings: ReviewFinding[];
+  findingVerifications: SubmittedFindingVerification[];
   skippedFiles: SkippedFile[];
 };
 
@@ -37,12 +50,19 @@ export type ReviewPullRequestInput = {
   headSha: string;
   diff: string;
   repoDirectory: string;
+  previousReview?:
+    | {
+        headSha: string | null;
+        findings: ReviewFinding[];
+      }
+    | undefined;
   /** Aborting stops the reviewer at its next step, for a review the user cancelled. */
   signal?: AbortSignal | undefined;
 };
 
 export type ReviewRun = {
   review: SubmittedReview;
+  findingVerifications: FindingVerification[];
   includedFiles: string[];
   /** Files the diff budget dropped, plus the ones the reviewer said it did not read. */
   skippedFiles: SkippedFile[];

@@ -26,17 +26,28 @@ export type SkippedFile = {
   reason: string;
 };
 
+export type FindingVerificationStatus = "fixed" | "still_present" | "uncertain";
+
+export type FindingVerification = {
+  finding: ReviewFinding;
+  status: FindingVerificationStatus;
+  explanation: string;
+};
+
 export type Review = {
   id: string;
   prUrl: string;
   owner: string;
   repo: string;
   pullNumber: number;
+  previousReviewId: string | null;
+  nextReviewId?: string | null;
   status: ReviewStatus;
   headSha: string | null;
   verdict: ReviewVerdict | null;
   summary: string | null;
   findings: ReviewFinding[];
+  findingVerifications: FindingVerification[];
   skippedFiles: SkippedFile[];
   error: string | null;
   createdAt: string;

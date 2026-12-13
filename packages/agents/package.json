@@ -12,7 +12,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test src/review/diff.test.ts src/evals/fixture.test.ts",
+    "test": "tsx --test src/review/diff.test.ts src/review/re-review.test.ts src/evals/fixture.test.ts",
     "eval": "tsx --env-file-if-exists=../../.env src/evals/run.ts"
   },
   "dependencies": {

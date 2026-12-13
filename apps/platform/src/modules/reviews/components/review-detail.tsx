@@ -1,5 +1,5 @@
 import { Alert, AlertDescription, AlertTitle, buttonVariants, Spinner } from "@pull-owl/ui";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { errorMessage } from "../format";
 import { useReview } from "../hooks/use-review";
@@ -16,8 +16,12 @@ export function ReviewDetailPage({ reviewId }: { reviewId: string }) {
 }
 
 function ReviewDetail({ reviewId }: { reviewId: string }) {
-  const { review, loading, missing, canceling, cancel } = useReview(reviewId);
+  const navigate = useNavigate();
+  const { review, loading, missing, canceling, cancel, reReviewing, reReview } =
+    useReview(reviewId);
   const [error, setError] = useState<string | null>(null);
+  const [reReviewError, setReReviewError] = useState<string | null>(null);
+  const [reReviewMessage, setReReviewMessage] = useState<string | null>(null);
 
   async function handleCancel() {
     setError(null);
@@ -26,6 +30,30 @@ function ReviewDetail({ reviewId }: { reviewId: string }) {
       await cancel();
     } catch (cancelError) {
       setError(errorMessage(cancelError));
+    }
+  }
+
+  async function handleReReview() {
+    setReReviewError(null);
+    setReReviewMessage(null);
+
+    try {
+      const result = await reReview();
+
+      if (!result) return;
+
+      if (result.created) {
+        await navigate({
+          to: "/reviews/history/$reviewId",
+          params: { reviewId: result.review.id },
+        });
+      } else {
+        setReReviewMessage(
+          `This pull request is still at commit ${result.review.headSha?.slice(0, 12) ?? "the reviewed commit"}. There is nothing new to review.`,
+        );
+      }
+    } catch (reReviewFailure) {
+      setReReviewError(errorMessage(reReviewFailure));
     }
   }
 
@@ -47,11 +75,27 @@ function ReviewDetail({ reviewId }: { reviewId: string }) {
           </Alert>
         ) : null}
 
+        {reReviewError ? (
+          <Alert className="border-destructive/20 bg-destructive-tint" variant="destructive">
+            <AlertTitle>Could not re-review the pull request</AlertTitle>
+            <AlertDescription>{reReviewError}</AlertDescription>
+          </Alert>
+        ) : null}
+
+        {reReviewMessage ? (
+          <Alert>
+            <AlertTitle>Already up to date</AlertTitle>
+            <AlertDescription>{reReviewMessage}</AlertDescription>
+          </Alert>
+        ) : null}
+
         <DetailBody
           canceling={canceling}
           loading={loading}
           missing={missing}
           onCancel={handleCancel}
+          onReReview={handleReReview}
+          reReviewing={reReviewing}
           review={review}
         />
       </div>
@@ -65,11 +109,30 @@ type DetailBodyProps = {
   missing: boolean;
   canceling: boolean;
   onCancel: () => void;
+  onReReview: () => void;
+  reReviewing: boolean;
 };
 
-function DetailBody({ review, loading, missing, canceling, onCancel }: DetailBodyProps) {
+function DetailBody({
+  review,
+  loading,
+  missing,
+  canceling,
+  onCancel,
+  onReReview,
+  reReviewing,
+}: DetailBodyProps) {
   if (review) {
-    return <ReviewReport canceling={canceling} onCancel={onCancel} review={review} />;
+    return (
+      <ReviewReport
+        canceling={canceling}
+        historyView
+        onCancel={onCancel}
+        onReReview={onReReview}
+        reReviewing={reReviewing}
+        review={review}
+      />
+    );
   }
 
   if (loading) {

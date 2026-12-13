@@ -1,7 +1,15 @@
 import { Alert, AlertDescription, AlertTitle, Button } from "@pull-owl/ui";
-import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { type ReactNode, useEffect, useState } from "react";
 import { reviewPrompt } from "../prompt";
-import type { Review, ReviewFinding, ReviewSeverity, ReviewStatus } from "../types";
+import type {
+  FindingVerification,
+  FindingVerificationStatus,
+  Review,
+  ReviewFinding,
+  ReviewSeverity,
+  ReviewStatus,
+} from "../types";
 
 const severityOrder: ReviewSeverity[] = ["blocker", "fix", "nit"];
 
@@ -21,10 +29,22 @@ type ReviewReportProps = {
   review: Review;
   onCancel?: () => void;
   canceling?: boolean;
+  onReReview?: () => void;
+  reReviewing?: boolean;
+  historyView?: boolean;
 };
 
-export function ReviewReport({ review, onCancel, canceling = false }: ReviewReportProps) {
+export function ReviewReport({
+  review,
+  onCancel,
+  canceling = false,
+  onReReview,
+  reReviewing = false,
+  historyView = false,
+}: ReviewReportProps) {
   const reviewIsRunning = review.status === "queued" || review.status === "running";
+  const hasReviewContext =
+    review.headSha !== null || review.previousReviewId !== null || Boolean(review.nextReviewId);
 
   return (
     <article className="overflow-hidden rounded-xl border border-border bg-card">
@@ -40,10 +60,21 @@ export function ReviewReport({ review, onCancel, canceling = false }: ReviewRepo
             #{review.pullNumber}
           </h2>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-end gap-2">
           {review.verdict ? <VerdictChip verdict={review.verdict} /> : null}
           {review.status === "succeeded" ? null : <StatusChip status={review.status} />}
           {review.status === "succeeded" ? <CopyPromptButton review={review} /> : null}
+          {review.status === "succeeded" && onReReview ? (
+            <Button
+              className="h-11 px-3 sm:h-8"
+              disabled={reReviewing}
+              onClick={onReReview}
+              type="button"
+              variant="outline"
+            >
+              {reReviewing ? "Checking" : "Review latest changes"}
+            </Button>
+          ) : null}
           {reviewIsRunning && onCancel ? (
             <Button
               className="h-11 px-3 sm:h-7"
@@ -71,6 +102,29 @@ export function ReviewReport({ review, onCancel, canceling = false }: ReviewRepo
           </p>
         ) : null}
 
+        {hasReviewContext ? (
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-muted-foreground">
+            {review.headSha ? (
+              <span>
+                Reviewed commit{" "}
+                <code className="font-mono text-foreground" title={review.headSha}>
+                  {review.headSha.slice(0, 12)}
+                </code>
+              </span>
+            ) : null}
+            {review.previousReviewId ? (
+              <ReviewLink historyView={historyView} reviewId={review.previousReviewId}>
+                ← Previous review
+              </ReviewLink>
+            ) : null}
+            {review.nextReviewId ? (
+              <ReviewLink historyView={historyView} reviewId={review.nextReviewId}>
+                Newer review →
+              </ReviewLink>
+            ) : null}
+          </div>
+        ) : null}
+
         {review.status === "canceled" ? (
           <p className="text-[14px] text-body-muted">
             You canceled this review. Paste the pull request URL again to start a new one.
@@ -86,6 +140,22 @@ export function ReviewReport({ review, onCancel, canceling = false }: ReviewRepo
 
         {review.summary ? (
           <p className="max-w-[68ch] text-[15px] leading-[1.65]">{review.summary}</p>
+        ) : null}
+
+        {review.findingVerifications.length > 0 ? (
+          <section>
+            <h3 className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
+              Previous findings · {review.findingVerifications.length}
+            </h3>
+            <ul className="mt-3 space-y-3">
+              {review.findingVerifications.map((verification, index) => (
+                <FindingVerificationItem
+                  key={`${verification.finding.file}:${verification.finding.line}:${verification.finding.title}:${index}`}
+                  verification={verification}
+                />
+              ))}
+            </ul>
+          </section>
         ) : null}
 
         {review.status === "succeeded" && review.findings.length === 0 ? (
@@ -141,6 +211,67 @@ export function ReviewReport({ review, onCancel, canceling = false }: ReviewRepo
         ) : null}
       </div>
     </article>
+  );
+}
+
+function ReviewLink({
+  reviewId,
+  historyView,
+  children,
+}: {
+  reviewId: string;
+  historyView: boolean;
+  children: ReactNode;
+}) {
+  const className = "font-medium text-foreground underline-offset-4 hover:underline";
+
+  if (historyView) {
+    return (
+      <Link className={className} params={{ reviewId }} to="/reviews/history/$reviewId">
+        {children}
+      </Link>
+    );
+  }
+
+  return (
+    <Link className={className} params={{ reviewId }} to="/reviews/$reviewId">
+      {children}
+    </Link>
+  );
+}
+
+const verificationLabel: Record<FindingVerificationStatus, string> = {
+  fixed: "Fixed",
+  still_present: "Still present",
+  uncertain: "Uncertain",
+};
+
+const verificationColor: Record<FindingVerificationStatus, string> = {
+  fixed: "bg-approve/10 text-approve",
+  still_present: "bg-blocker/10 text-blocker",
+  uncertain: "bg-muted text-muted-foreground",
+};
+
+function FindingVerificationItem({ verification }: { verification: FindingVerification }) {
+  const { finding } = verification;
+
+  return (
+    <li className="rounded-lg bg-background px-4 py-3.5 ring-1 ring-border">
+      <div className="flex flex-wrap items-center gap-2">
+        <span
+          className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-medium ${verificationColor[verification.status]}`}
+        >
+          {verificationLabel[verification.status]}
+        </span>
+        <span className="font-mono text-[11px] text-muted-foreground">
+          {finding.line === null ? finding.file : `${finding.file}:${finding.line}`}
+        </span>
+      </div>
+      <p className="mt-2 text-[14px] font-medium tracking-[-0.005em]">{finding.title}</p>
+      <p className="mt-1.5 max-w-[72ch] text-[13.5px] leading-[1.6] text-muted-foreground">
+        {verification.explanation}
+      </p>
+    </li>
   );
 }
 
