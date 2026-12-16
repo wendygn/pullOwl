@@ -1,27 +1,68 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sand" data-buttons="tonal" data-motion>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <title>pullOwl — pull request review</title>
+    <meta name="site-kind" content="software" />
+    <meta name="page-type" content="software" />
+    <title>pullOwl: pull request review for public GitHub repositories</title>
     <meta
       name="description"
-      content="Paste a public GitHub pull request URL and pullOwl reports what is dangerous, what needs a fix, and what is optional."
+      content="Paste a public GitHub pull request URL and read a report that names what is dangerous, what needs a fix and what is optional."
     />
-    <meta name="theme-color" content="#FAFAFA" />
+    <meta name="theme-color" content="#f7f7f5" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="pullOwl — pull request review" />
+    <meta property="og:title" content="pullOwl: pull request review for public GitHub repositories" />
     <meta
       property="og:description"
-      content="A pull request review that says what is dangerous, what needs a fix, and what is optional."
+      content="A pull request review that names what is dangerous, what needs a fix and what is optional."
     />
+    <meta property="og:image" content="/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- <link rel="canonical" href="https://[the client's domain]/"> -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400..500&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap"
     />
+    <script>
+      (function () {
+        if (location.pathname !== "/" && location.pathname !== "/index.html") return;
+        var root = document.documentElement;
+        root.classList.add("m-enter");
+        setTimeout(function () {
+          root.classList.add("m-enter-done");
+        }, 700);
+        root.classList.add("mo-js");
+        setTimeout(function () {
+          root.classList.add("mo-safe");
+        }, 2500);
+        var links = [
+          "/assets/system.css",
+          "/assets/ui/cards.css",
+          "/assets/motion/motion.css",
+          "/assets/backgrounds/backgrounds.css",
+          "/assets/layout/layout.css",
+          "/assets/icons/icon.css",
+          "/assets/ui/base.css",
+          "/assets/ui/window/fragment.css",
+          "/assets/ui/diff-review/fragment.css",
+          "/assets/ui/doc/fragment.css",
+          "/assets/diagrams/diagram.css",
+          "/landing/home.css",
+        ];
+        links.forEach(function (href) {
+          var link = document.createElement("link");
+          link.rel = "stylesheet";
+          link.href = href;
+          link.dataset.kit = "1";
+          document.head.appendChild(link);
+        });
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

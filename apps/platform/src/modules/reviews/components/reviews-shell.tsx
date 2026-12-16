@@ -22,7 +22,7 @@ export function ReviewsShell({ children }: { children: ReactNode }) {
       <div className="min-h-svh bg-background">
         <SkipLink />
         <AppHeader />
-        <main className="mx-auto w-full max-w-7xl px-6" id="main">
+        <main className="app-shell" id="main">
           <div
             className="mx-auto flex min-h-[70svh] max-w-[460px] flex-col justify-center"
             data-enter
@@ -67,7 +67,7 @@ export function ReviewsShell({ children }: { children: ReactNode }) {
     <div className="min-h-svh bg-background">
       <SkipLink />
       <AppHeader email={session.user.email} onSignOut={handleSignOut} />
-      <main className="mx-auto w-full max-w-7xl px-6 py-10" id="main">
+      <main className="app-shell py-10" id="main">
         {children}
       </main>
     </div>
@@ -88,7 +88,7 @@ function SkipLink() {
 function AppHeader({ email, onSignOut }: { email?: string | undefined; onSignOut?: () => void }) {
   return (
     <header className="border-b border-border bg-background">
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-6">
+      <div className="app-shell flex h-14 items-center justify-between gap-4 sm:h-[72px]">
         <Link aria-label="pullOwl home" className="inline-flex min-h-11 items-center" to="/">
           <Wordmark />
         </Link>
