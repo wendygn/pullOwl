@@ -969,7 +969,7 @@ function Home() {
 
       <footer className="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
         <div className="wrap">
-          <div className="closing__cta close--word">
+          <div className="closing__cta">
             <div className="section-head section-head--split">
               <div>
                 <h2 id="close-h">Review your next pull request</h2>
@@ -979,9 +979,6 @@ function Home() {
                 Review a pull request
               </a>
             </div>
-            <p className="close__word" aria-hidden="true">
-              pullOwl
-            </p>
           </div>
           <div className="closing__links">
             <div className="grid">

@@ -13,7 +13,6 @@ html:root {
 #root { display: contents; }
 /* the kit's .start-7 grid line; Tailwind also emits a .start-7 inset utility from the class name */
 .grid > .start-7 { inset-inline-start: auto; }
-.close__word { line-height: 0.95; overflow: visible; margin-bottom: -0.06em; }
 /* pullOwl landing page: palette, fonts and the page's own CSS (inside visuals only). */
 :root {
   --p-bg: #f7f7f5; --p-surface: #ebebe8; --p-ink: #000000; --p-muted: #666662;
