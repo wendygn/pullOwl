@@ -67,7 +67,7 @@ export function AuthForm({ mode }: AuthFormProps) {
       >
         Skip to content
       </a>
-      <div className="mx-auto flex w-full max-w-7xl items-center px-6 py-6">
+      <div className="app-shell flex h-14 items-center sm:h-[72px]">
         <Link aria-label="pullOwl home" className="inline-flex min-h-11 items-center" to="/">
           <Wordmark />
         </Link>
@@ -75,8 +75,8 @@ export function AuthForm({ mode }: AuthFormProps) {
 
       <div className="flex flex-1 items-center justify-center px-6 pb-16">
         <div className="w-full max-w-[420px]" data-enter>
-          <div className="rounded-xl border border-border bg-card p-6 sm:p-8">
-            <h1 className="text-[26px] leading-[1.15] font-medium tracking-[-0.03em]">
+          <div className="rounded-lg border border-border bg-card p-6 sm:p-8">
+            <h1 className="text-[26px] leading-[1.15] font-normal tracking-[-0.03em]">
               {isSignUp ? "Create your account" : "Sign in"}
             </h1>
             <p className="mt-2.5 text-[14px] leading-[1.6] text-body-muted">

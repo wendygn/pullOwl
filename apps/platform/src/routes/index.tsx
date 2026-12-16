@@ -20,7 +20,6 @@ type KitState = {
 const kitState: KitState = { modules: null };
 
 const KIT_LINKS = [
-  "https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap",
   "/assets/system.css",
   "/assets/ui/cards.css",
   "/assets/motion/motion.css",

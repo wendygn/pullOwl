@@ -9,45 +9,26 @@
 @source "../../../packages/ui/src/components/ui/spinner.tsx";
 
 /*
- * Colour system: one accent, a tinted neutral scale, and tokens named by job.
- *
- * Roles: #FAFAFA ground, #FFFFFF card, #F4F4F5 muted surface, #E4E4E7 border,
- * #111827 text, #6B7280 secondary labels, #4B5563 running body text, #2563EB the
- * one clickable accent,
- * #0F172A ink for the closing band. Every state is a step on the blue scale:
- * hover 700, pressed 800, tint 50. #6B7280 is kept as the secondary text token
- * because it clears 4.5:1 on both #FAFAFA and #FFFFFF; running paragraphs take
- * one step darker (#4B5563, 7.2:1) so they stay readable in daylight.
- * Type: Geist + Geist Mono.
+ * The workspace and auth pages share the landing page's colour and type system.
+ * Keep these tokens aligned with public/landing/home.css: warm neutral grounds,
+ * black ink, and #D0106F as the only decorative accent. Severity colours below
+ * remain reserved for review outcomes.
  */
 :root {
-  --radius: 0.75rem;
+  --radius: 0.5rem;
+  --font-display: "Funnel Display", system-ui, sans-serif;
 
-  /* Neutral scale, tinted a few degrees toward the accent so the greys sit with
-     the blue instead of beside it. */
-  --neutral-50: #fafafa;
-  --neutral-100: #f4f4f5;
-  --neutral-200: #e4e4e7;
-  --neutral-300: #d4d4d8;
-  --neutral-400: #a1a1aa;
-  --neutral-500: #6b7280;
-  --neutral-600: #5d6470;
-  --neutral-700: #374151;
-  --neutral-800: #1f2937;
-  --neutral-900: #111827;
-  --neutral-950: #0f172a;
-
-  /* Accent scale: pick a step instead of inventing a shade. */
-  --blue-50: #eff6ff;
-  --blue-100: #dbeafe;
-  --blue-200: #bfdbfe;
-  --blue-300: #93c5fd;
-  --blue-400: #60a5fa;
-  --blue-500: #3b82f6;
-  --blue-600: #2563eb;
-  --blue-700: #1d4ed8;
-  --blue-800: #1e40af;
-  --blue-900: #1e3a8a;
+  --neutral-50: #f7f7f5;
+  --neutral-100: #ebebe8;
+  --neutral-200: #dcdcda;
+  --neutral-300: #c4c4c0;
+  --neutral-400: #a1a19c;
+  --neutral-500: #666662;
+  --neutral-600: #565652;
+  --neutral-700: #3f3f3b;
+  --neutral-800: #292927;
+  --neutral-900: #000000;
+  --neutral-950: #000000;
 
   --background: var(--neutral-50);
   --foreground: var(--neutral-900);
@@ -55,28 +36,28 @@
   --card-foreground: var(--neutral-900);
   --popover: #ffffff;
   --popover-foreground: var(--neutral-900);
-  --primary: var(--blue-600);
-  --primary-hover: var(--blue-700);
-  --primary-active: var(--blue-800);
-  --primary-tint: var(--blue-50);
+  --primary: #d0106f;
+  --primary-hover: #b60e60;
+  --primary-active: #9c0b53;
+  --primary-tint: color-mix(in oklab, var(--primary) 13%, var(--background));
   --primary-foreground: #ffffff;
   --secondary: var(--neutral-100);
   --secondary-foreground: var(--neutral-900);
   --muted: var(--neutral-100);
   --muted-foreground: var(--neutral-500);
-  --body-muted: #4b5563;
+  --body-muted: #4f4f4a;
   --accent: var(--neutral-100);
   --accent-foreground: var(--neutral-900);
   --destructive: #b42318;
   --destructive-tint: #fef3f2;
   --border: var(--neutral-200);
   --input: var(--neutral-300);
-  --ring: var(--blue-600);
+  --ring: var(--primary);
 
   /* Ink is for large dark fields, not for body text. */
   --ink: var(--neutral-950);
-  --on-ink: #f8fafc;
-  --on-ink-muted: #cbd5e1;
+  --on-ink: var(--neutral-50);
+  --on-ink-muted: #828280;
 
   /* Severities are status colours, never decoration. */
   --severity-blocker: #b42318;
@@ -86,8 +67,8 @@
 }
 
 @theme inline {
-  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-sans: "Funnel Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   --color-primary-hover: var(--primary-hover);
   --color-primary-active: var(--primary-active);
@@ -127,6 +108,14 @@
     @apply bg-background font-sans text-foreground;
   }
 
+  h1,
+  h2,
+  h3,
+  h4,
+  .wordmark {
+    font-family: var(--font-display);
+  }
+
   /* One visible focus treatment for every control; components may strengthen it. */
   :focus-visible {
     outline: 2px solid var(--ring);
@@ -136,6 +125,24 @@
   ::selection {
     background: var(--primary);
     color: var(--primary-foreground);
+  }
+}
+
+/* The same content edges as the landing page's .wrap at each breakpoint. */
+.app-shell {
+  width: min(calc(100% - 3rem), 80rem);
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .app-shell {
+    width: min(calc(100% - 6rem), 80rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-shell {
+    width: min(calc(100% - 10rem), 80rem);
   }
 }
 
