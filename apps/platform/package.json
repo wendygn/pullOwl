@@ -6,7 +6,6 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "build:check": "tsc && vite build --minify false --outDir dist-check",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
   },

@@ -1,6 +1,5 @@
 node_modules/
 dist/
-dist-check/
 .pnpm-store/
 *.local
 .env

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { type CSSProperties, useEffect } from "react";
+import { useSession } from "../modules/auth/hooks/use-session";
 
 export const Route = createFileRoute("/")({
   component: Home,
@@ -128,6 +129,8 @@ const reviewDiagram = {
 };
 
 function Home() {
+  const { session, isPending } = useSession();
+
   useEffect(() => {
     void startKit();
 
@@ -197,9 +200,11 @@ function Home() {
             </div>
           </nav>
           <div className="nav__actions">
-            <a className="nav__link" href="/signin">
-              Sign in
-            </a>
+            {isPending || session ? null : (
+              <a className="nav__link" href="/signin">
+                Sign in
+              </a>
+            )}
             <a className="btn btn--primary" href="/reviews">
               Review a pull request
             </a>
