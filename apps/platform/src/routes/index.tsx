@@ -57,8 +57,10 @@ function dropKitStyles() {
   document.documentElement.classList.remove("m-enter", "m-enter-done", "mo-js", "mo-safe");
 }
 
+// The kit scripts are static files in public/ and load their own siblings by URL. Vite's dev server
+// adds ?import to a bare path and then refuses a public file, so the path is made absolute first.
 async function importKit<T>(path: string): Promise<T> {
-  return (await import(/* @vite-ignore */ path)) as T;
+  return (await import(/* @vite-ignore */ `${window.location.origin}${path}`)) as T;
 }
 
 async function startKit() {
