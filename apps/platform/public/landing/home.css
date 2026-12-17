@@ -34,97 +34,135 @@ html:root {
 
 /* the hero's window fills its frame; the stage fades its last rows into the frame ground */
 .hero__media .stage { --fade-h: 72px; }
-.hero__media .ui-win { width: 100%; }
-.hero__media .at-corner.fit { --fit-max: 600px; --ax: 14px; --ay: 14px; --ax-sm: 12px; --ay-sm: 12px; }
 
-/* the app frame (references/sections-library.md, app-frame) */
-.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); overflow: hidden; }
+/* the app frame (references/sections-library.md, app-frame): the report beside the earlier reviews */
+.app.ui { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); grid-template-rows: auto minmax(0, 1fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); overflow: hidden; }
+.app.ui > .po-bar { grid-column: 1 / -1; }
 .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
 .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
 .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
 .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; z-index: 5; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
-.app .ui-win { width: 100%; }
-.app .ui-diff { width: 100%; }
-@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
 @media (max-width: 1023px) {
-  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-  .app > .app__pane--list { max-height: 252px; }
-  .app > .app__pane--list::after { display: none; }
-  .app .ui-win__side { display: none; }
-  .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; }
   .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
 }
 @media (max-width: 639px) {
-  .app.ui { grid-template-rows: minmax(0, 1fr); }
   .app > .app__pane--list { display: none; }
-  .app > .app__pane + .app__pane { border-top: 0; }
+  .app > .app__pane--open::after { display: none; }
 }
 
-/* the mock panels in the feature cards and the two wide frames (all inside .ui) */
-.po-pad { padding: 16px 16px 18px; }
-.po-title { font-size: 13px; font-weight: 500; line-height: 20px; color: var(--u-ink); }
-.po-text { margin-top: 4px; font-size: 13px; line-height: 20px; color: var(--u-text-2); }
-.po-note { font-size: 13px; line-height: 20px; color: var(--u-muted); }
-.po-line { display: grid; gap: 2px; min-width: 0; }
-.po-line b { font-weight: 500; color: var(--u-ink); }
-.po-line small { font-size: 12px; line-height: 16px; color: var(--u-muted); }
-.po-line p { margin: 2px 0 0; font-size: 13px; line-height: 20px; color: var(--u-text-2); }
-.po-verdict__line { display: flex; align-items: center; gap: 8px; }
-.po-chip { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; font-size: 13px; font-weight: 500; line-height: 1; white-space: nowrap; }
-.po-chip--blocker { background: var(--u-tint); color: var(--u-accent-text); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--u-accent) 22%, transparent); }
-.po-verdict .po-note { margin-top: 8px; }
-.po-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
-.po-counts li { display: grid; gap: 2px; padding: 10px 12px; border-radius: 8px; background: var(--u-fill); box-shadow: inset 0 0 0 1px var(--u-line); }
-.po-counts b { font: 500 17px/20px var(--font-display); letter-spacing: -0.02em; color: var(--u-ink); }
-.po-counts span { font-size: 12px; line-height: 16px; color: var(--u-muted); }
-.po-verdict__row { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--u-line); }
-.po-verdict__row .po-line { font-size: 13px; line-height: 18px; }
-.po-tag { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 6px; background: var(--u-tint); color: var(--u-accent-text); font-size: 12px; font-weight: 500; }
-.po-rule { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--u-line); font-size: 13px; line-height: 18px; color: var(--u-ink); }
-.po-list { display: grid; }
-.po-list li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--u-line); font-size: 13px; line-height: 18px; }
-.po-list li:first-child { border-top: 0; }
-.po-list .ui-chip { justify-self: end; }
-.po-list .ui-meta { display: none; }
-.po-history__foot { padding: 10px 16px; border-top: 1px solid var(--u-line); background: var(--u-fill); }
-.po-verify__list { display: grid; }
-.po-vrow { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 16px; align-items: start; padding: 16px 18px; border-top: 1px solid var(--u-line); }
-.po-vrow:first-child { border-top: 0; }
-.po-vrow > .po-line { gap: 4px; }
-.po-status { display: inline-flex; align-items: center; justify-content: center; height: 24px; padding: 0 9px; border-radius: 6px; font-size: 13px; font-weight: 500; white-space: nowrap; }
-.po-status--fixed { background: var(--u-fill-2); color: var(--u-ink); box-shadow: inset 0 0 0 1px var(--u-line-2); }
-.po-status--present { background: var(--u-tint); color: var(--u-accent-text); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--u-accent) 22%, transparent); }
-.po-status--uncertain { background: var(--u-fill); color: var(--u-muted); box-shadow: inset 0 0 0 1px var(--u-line); }
-.po-verify__foot { padding: 11px 18px; border-top: 1px solid var(--u-line); background: var(--u-fill); font-size: 13px; line-height: 18px; color: var(--u-muted); }
-.po-prompt__body { padding: 14px 16px 18px; }
-.po-prompt__meta { display: grid; gap: 6px; padding-bottom: 12px; border-bottom: 1px solid var(--u-line); }
-.po-prompt__meta > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 10px; font-size: 13px; line-height: 18px; }
-.po-prompt__meta dt { color: var(--u-muted); }
-.po-prompt__meta dd { margin: 0; color: var(--u-ink); font-family: var(--font-mono); font-size: 12px; line-height: 18px; overflow-wrap: anywhere; }
-.po-prompt__findings { display: grid; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--u-line); }
-.po-prompt__label { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--u-muted); }
-.po-prompt__findings p { display: grid; gap: 2px; font-size: 13px; line-height: 18px; color: var(--u-text-2); }
-.po-prompt__findings b { font-weight: 500; color: var(--u-ink); }
-.po-prompt__skipped { padding: 12px 0; border-bottom: 1px solid var(--u-line); font-size: 13px; line-height: 19px; color: var(--u-text-2); }
-.po-prompt__skipped b { display: block; font-weight: 500; color: var(--u-ink); }
-.po-prompt__rule { padding-top: 12px; font-size: 13px; line-height: 20px; color: var(--u-text-2); }
+/*
+ * The screens pictured in the mockups are the app's own workspace, report and history pages: the
+ * same labels, columns, states and controls, set in the kit's UI fragment scale.
+ */
+.ui {
+  --po-blocker: #b42318; --po-fix: #92400e; --po-nit: #666662; --po-approve: #067647;
+}
+.po-bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px 0 14px; border-bottom: 1px solid var(--u-line); background: var(--u-fill); min-width: 0; }
+.po-bar__crumb { display: inline-flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; font-size: 13px; line-height: 16px; color: var(--u-muted); white-space: nowrap; }
+.po-bar__crumb .ui-brand { flex: none; width: 14px; height: 14px; }
+.po-bar__crumb i { font-style: normal; }
+.po-bar__crumb b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 500; color: var(--u-ink); }
+
+/* the pull request URL form at the top of the workspace */
+.po-form { display: grid; gap: 6px; padding: 12px 16px 14px; border-bottom: 1px solid var(--u-line); }
+.po-form__label { font-size: 13px; font-weight: 500; line-height: 18px; color: var(--u-ink); }
+.po-form__row { display: flex; gap: 8px; }
+.po-input { display: block; flex: 1 1 auto; min-width: 0; height: 32px; padding: 0 10px; border-radius: 8px; background: var(--u-bg); box-shadow: inset 0 0 0 1px var(--u-line-2); font: 400 12px/32px var(--ui-mono); color: var(--u-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.po-form__hint { font-size: 12px; line-height: 17px; color: var(--u-muted); }
+
+/* the app's two button looks (primary, outline) and the quiet/destructive bar controls */
+.po-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: none; height: 32px; padding: 0 12px; border-radius: 8px; background: var(--u-accent); color: var(--u-accent-ink); font-size: 13px; font-weight: 500; line-height: 1; white-space: nowrap; }
+.po-btn--ghost { background: var(--u-bg); color: var(--u-ink); box-shadow: inset 0 0 0 1px var(--u-line-2); }
+.po-btn--quiet { background: none; color: var(--u-muted); box-shadow: none; }
+.po-btn--danger { background: color-mix(in oklab, var(--po-blocker) 10%, var(--u-bg)); color: var(--po-blocker); }
+.po-btn--wide { width: 100%; }
+
+/* the report */
+.po-report__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 12px; padding: 12px 16px; border-bottom: 1px solid var(--u-line); }
+.po-report__head > div { min-width: 0; }
+.po-eyebrow { font: 500 11px/16px var(--ui-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--u-muted); }
+.po-pr { margin-top: 4px; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: -0.01em; color: var(--u-ink); }
+.po-pr em { font: 400 12px/16px var(--ui-mono); font-style: normal; color: var(--u-muted); }
+.po-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.po-report__body { display: grid; gap: 12px; padding: 12px 16px 16px; }
+.po-summary { font-size: 13px; line-height: 20px; color: var(--u-text-2); }
+.po-context { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-size: 12px; line-height: 18px; color: var(--u-muted); }
+.po-context code { font: 400 12px/16px var(--ui-mono); color: var(--u-ink); }
+.po-link { font-size: 12.5px; font-weight: 500; color: var(--u-ink); text-decoration: underline; text-underline-offset: 4px; }
+
+/* one severity group in the report: heading, then its findings */
+.po-sec { display: grid; gap: 8px; }
+.po-sec__head { display: flex; align-items: center; gap: 6px; font: 500 11px/16px var(--ui-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--u-muted); }
+.po-finding { padding: 10px 12px; border-left: 3px solid var(--u-line-2); border-radius: 0 8px 8px 0; background: var(--u-fill); }
+.po-finding--blocker { border-left-color: var(--po-blocker); }
+.po-finding--fix { border-left-color: var(--po-fix); }
+.po-finding--nit { border-left-color: var(--po-nit); }
+.po-finding__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font: 400 11px/14px var(--ui-mono); color: var(--u-muted); }
+.po-finding__title { margin-top: 4px; font-size: 13px; font-weight: 500; line-height: 18px; letter-spacing: -0.005em; color: var(--u-ink); }
+.po-finding__body { margin-top: 3px; font-size: 13px; line-height: 19px; color: var(--u-muted); }
+.po-code { margin: 8px 0 0; padding: 8px 10px; border-radius: 6px; background: var(--u-bg); box-shadow: inset 0 0 0 1px var(--u-line); font: 400 11.5px/17px var(--ui-mono); color: var(--u-ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.po-skipped { display: grid; gap: 6px; }
+.po-skipped li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; font-size: 13px; line-height: 18px; color: var(--u-muted); }
+.po-skipped code { font: 400 12px/16px var(--ui-mono); color: var(--u-ink); }
+
+/* verdict, status and verification pills */
+.po-chip { display: inline-flex; align-items: center; gap: 6px; flex: none; height: 22px; padding: 0 9px; border-radius: 999px; font-size: 12px; font-weight: 500; line-height: 1; white-space: nowrap; }
+.po-chip i { display: block; flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.po-chip--needs, .po-chip--present { background: color-mix(in oklab, var(--po-blocker) 10%, var(--u-bg)); color: var(--po-blocker); }
+.po-chip--approve, .po-chip--fixed { background: color-mix(in oklab, var(--po-approve) 10%, var(--u-bg)); color: var(--po-approve); }
+.po-chip--uncertain { background: var(--u-fill-2); color: var(--u-muted); }
+.po-chip--fixed, .po-chip--present, .po-chip--uncertain { height: 22px; padding: 0 10px; font-size: 11px; }
+.po-status { display: inline-flex; align-items: center; gap: 6px; flex: none; font-size: 11.5px; font-weight: 500; line-height: 16px; white-space: nowrap; }
+.po-status i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.po-status--approve { color: var(--po-approve); }
+.po-status--needs { color: var(--po-blocker); }
+.po-status--muted { color: var(--u-muted); font-weight: 400; }
+
+/* the earlier reviews beside the open report */
+.po-aside { display: grid; gap: 10px; padding: 14px 16px 16px; align-content: start; }
+.po-aside__head { font: 500 11px/16px var(--ui-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--u-muted); }
+.po-earlier { display: grid; border: 1px solid var(--u-line); border-radius: 10px; overflow: hidden; }
+.po-earlier li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; }
+.po-earlier li + li { border-top: 1px solid var(--u-line); }
+.po-earlier__pr { font-size: 13px; line-height: 18px; color: var(--u-ink); }
+.po-earlier__pr em { font: 400 12px/16px var(--ui-mono); font-style: normal; color: var(--u-muted); }
+.po-earlier__date { margin-top: 2px; font: 400 11px/16px var(--ui-mono); color: var(--u-muted); }
+
+/* the review history table with its selection bar */
+.po-table { display: grid; }
+.po-tr { display: grid; grid-template-columns: 14px minmax(0, 1fr) 108px 96px; align-items: center; gap: 10px; padding: 9px 14px; font-size: 13px; line-height: 18px; }
+.po-tr + .po-tr { border-top: 1px solid var(--u-line); }
+.po-tr--head { padding: 7px 14px; font: 500 11px/16px var(--ui-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--u-muted); border-top: 0; }
+.po-tr--sel { background: var(--u-tint); }
+.po-check { display: grid; place-items: center; width: 14px; height: 14px; border-radius: 4px; background: var(--u-bg); box-shadow: inset 0 0 0 1px var(--u-line-2); }
+.po-check--on { background: var(--u-accent); box-shadow: none; color: var(--u-accent-ink); }
+.po-check svg { width: 10px; height: 10px; }
+.po-tr__pr { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.po-tr__pr em { font: 400 12px/16px var(--ui-mono); font-style: normal; color: var(--u-muted); }
+.po-tr__date { text-align: right; font: 400 11.5px/16px var(--ui-mono); color: var(--u-muted); }
+.po-selbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 14px; border-top: 1px solid var(--u-line); font-size: 12px; line-height: 16px; color: var(--u-muted); }
+.po-selbar__actions { display: flex; align-items: center; gap: 6px; }
+.po-selbar .po-btn { height: 26px; padding: 0 10px; font-size: 12px; }
+
+/* the previous findings of a re-review: fixed, still present, uncertain */
+.po-vlist { display: grid; gap: 8px; }
+.po-vitem { display: grid; gap: 5px; padding: 10px 12px; border-radius: 8px; background: var(--u-fill); box-shadow: inset 0 0 0 1px var(--u-line); }
+.po-vitem__top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.po-vitem__where { font: 400 11px/16px var(--ui-mono); color: var(--u-muted); }
+.po-vitem__title { font-size: 13px; font-weight: 500; line-height: 18px; letter-spacing: -0.005em; color: var(--u-ink); }
+.po-vitem__text { font-size: 13px; line-height: 19px; color: var(--u-muted); }
+
+/* the copied prompt: the report's Copy for coding agent clipboard text */
+.po-prompt__text { margin: 0; padding: 12px 16px 16px; font: 400 12px/19px var(--ui-mono); color: var(--u-text-2); white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* the two statement moments: their sections stand on their own ground and type */
 .statement .wrap { justify-content: flex-start; }
-@media (max-width: 639px) {
-  .po-verify__list { max-height: none; }
-  .po-vrow { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-}
 
-.hero__media .ui-win__cols,
-.hero__media .ui-win__row { grid-template-columns: 24px 96px minmax(0, 1fr) 112px 28px; }
-
-/* the rules document: the note sits in its own column beside the page, never over the words */
-#rules .ui-doc { width: 560px; padding-right: 200px; }
-#rules .ui-doc__note { width: 200px; }
+/* the rules document: one page of AGENTS.md, no note beside it */
+#rules .ui-doc { width: 560px; padding-right: 0; }
 @media (max-width: 1439px) {
-  #rules .ui-doc { width: 100%; padding-right: 32px; }
-  #rules .ui-doc__note { display: none; }
+  #rules .ui-doc { width: 100%; padding-right: 0; }
 }
 
 .stage { --fx-muted: #4f4f4a; }
@@ -132,40 +170,16 @@ html:root {
   #rules .grid, #agent .grid { row-gap: 48px; }
 }
 @media (max-width: 639px) {
-  /* the feature cards keep their panels short on a phone: trim each mock to what the 200px panel shows */
+  /* the feature cards keep their panels short on a phone: the fragment is cropped by the panel edge */
   #checks .panel { --p-h: 180px; }
   #checks .stage { --fade-h: 40px; }
-  .po-verdict .po-note, .po-verdict__row { display: none; }
-  .po-verdict .po-pad { padding: 12px 14px; }
-  .po-counts { margin-top: 10px; }
-  .po-counts li { padding: 8px 10px; }
-  .po-finding .po-rule { display: none; }
-  .po-finding .po-pad { padding: 12px 14px 14px; }
-  .po-list li:nth-child(n + 2) { display: none; }
-  .po-history__foot { display: none; }
-  /* the rules document keeps the marks, not the last paragraphs, above the panel foot */
-  #rules .ui-doc__text:nth-of-type(n + 5) { display: none; }
-  #rules .stage { --fade-h: 40px; }
-  /* the re-review report wraps its head and shows the three verdicts */
-  .po-verify .ui-head { height: auto; min-height: 44px; padding: 8px 12px; flex-wrap: wrap; row-gap: 2px; }
-  .po-verify .ui-head .ui-spacer { display: none; }
-  .po-vrow { grid-template-columns: 96px minmax(0, 1fr); gap: 10px; padding: 10px 12px; }
-  .po-verify__foot { padding: 9px 12px; }
   #rereview .stage { --fade-h: 40px; }
   #rereview .at-rise.fit { --ay-sm: 10px; }
-  .po-verify__foot { display: none; }
-  #agent ul.t-body { display: none; }
   #rules ul.t-body { display: none; }
+  #agent ul.t-body { display: none; }
   .footer__lede { display: none; }
-  /* the agent prompt keeps the fields and one finding above the panel foot */
   #agent .stage { --fade-h: 40px; }
-  .po-prompt__meta > div:nth-child(n + 4) { display: none; }
-  .po-prompt__findings p:nth-of-type(n + 3) { display: none; }
-  .po-prompt__rule { display: none; }
-  .po-prompt__body { padding: 10px 14px 12px; }
-  /* the hero list shows its four head rows on a phone */
-  .hero__media .stage { --fade-h: 40px; }
-  .hero__media .ui-win__row:nth-of-type(n + 4) { display: none; }
+  #rules .ui-doc__text:nth-of-type(n + 5) { display: none; }
 }
 
 @media (max-width: 639px) {
@@ -179,20 +193,11 @@ html:root {
   #checks .grid > .card { grid-column: 1 / -1; }
   #checks .panel { --p-h: 236px; }
   #checks .stage { --fade-h: 40px; }
-  .po-verdict .po-note, .po-verdict__row { display: none; }
-  .po-verdict .po-pad { padding: 12px 14px; }
-  .po-finding .po-rule { display: none; }
-  .po-finding .ui-head .ui-meta:first-of-type { display: none; }
-  .po-list li:nth-child(n + 3) { display: none; }
-  .po-history__foot { display: none; }
   #agent ul.t-body { display: none; }
 }
 
 @media (min-width: 640px) and (max-width: 1023px) {
   #rules .frame--split { --ratio: 40%; }
-}
-@media (max-width: 1279px) {
-  .po-verify__foot { display: none; }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
   .hero--split .hero__media { max-height: 430px; }
