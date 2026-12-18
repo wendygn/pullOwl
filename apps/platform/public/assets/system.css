@@ -482,7 +482,7 @@ html[data-buttons="arrow"] { --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='
 .link { display: inline-flex; align-items: center; gap: var(--s-2); font-weight: 500; color: var(--ink);
         text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px;
         transition: text-decoration-color var(--dur) var(--ease); }
-.link:hover { text-decoration-color: currentColor; }
+.link:hover { text-decoration-color: var(--accent); }
 .link::after { content: "\2192"; display: inline-block; text-decoration: none; transition: transform var(--dur) var(--ease); }
 @media (hover: hover) and (pointer: fine) { .link:hover::after { transform: translateX(3px); } }
 .pill { display: inline-flex; align-items: center; gap: var(--s-2); height: 32px; padding: 0 var(--s-3);
@@ -884,7 +884,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 /* ---------------------------------------------------------------- footer */
 .footer { padding-block: var(--section) var(--s-6); border-top: 1px solid var(--line); }   /* an older footer after the last section; footer.closing (below) replaces it */
 .footer .grid { row-gap: var(--s-7); }
-.footer :is(h3, h4):not(.closing__cta *) { font: 500 var(--t-small)/1.4 var(--font-text); letter-spacing: 0; color: var(--muted); margin-bottom: var(--s-4); }
+.footer :is(h3, h4):not(.closing__cta *) { font: 500 var(--t-small)/1.4 var(--font-text); letter-spacing: 0; color: var(--accent); margin-bottom: var(--s-4); }
 .footer ul { display: grid; gap: var(--s-3); font-size: var(--t-small); }
 .footer ul a:hover { color: var(--action); }
 .footer__legal { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-6); justify-content: space-between;
