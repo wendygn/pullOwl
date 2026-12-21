@@ -192,6 +192,14 @@
     radial-gradient(64% 42% at 50% 112%, color-mix(in oklab, var(--primary) 15%, transparent), transparent 72%);
 }
 
+/* The top bar carries a thin magenta light over its charcoal surface. */
+.app-header {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(70% 190% at 50% 0%, color-mix(in oklab, var(--primary) 13%, transparent), transparent 72%);
+  box-shadow: 0 12px 40px -30px color-mix(in oklab, var(--primary) 70%, transparent);
+}
+
 /* Cards sit above the charcoal ground with soft depth and a faint magenta halo. */
 .app-card {
   box-shadow:

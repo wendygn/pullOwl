@@ -250,8 +250,11 @@ html:root body::before {
 }
 
 html:root .nav {
+  background-color: var(--p-bg);
+  background-image:
+    radial-gradient(70% 190% at 50% 0%, color-mix(in oklab, var(--p-glow) 13%, transparent), transparent 72%);
   border-bottom-color: color-mix(in oklab, var(--p-glow) 26%, transparent);
-  box-shadow: 0 10px 44px -30px color-mix(in oklab, var(--p-glow) 70%, transparent);
+  box-shadow: 0 12px 40px -30px color-mix(in oklab, var(--p-glow) 70%, transparent);
 }
 
 html:root .btn--primary {

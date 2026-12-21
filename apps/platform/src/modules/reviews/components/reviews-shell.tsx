@@ -87,7 +87,7 @@ function SkipLink() {
 
 function AppHeader({ email, onSignOut }: { email?: string | undefined; onSignOut?: () => void }) {
   return (
-    <header className="border-b border-border bg-background">
+    <header className="app-header border-b border-border bg-background">
       <div className="app-shell flex h-14 items-center justify-between gap-4 sm:h-[72px]">
         <Link aria-label="pullOwl home" className="inline-flex min-h-11 items-center" to="/">
           <Wordmark />

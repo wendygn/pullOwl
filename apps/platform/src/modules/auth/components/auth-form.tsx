@@ -67,11 +67,13 @@ export function AuthForm({ mode }: AuthFormProps) {
       >
         Skip to content
       </a>
-      <div className="app-shell flex h-14 items-center sm:h-[72px]">
-        <Link aria-label="pullOwl home" className="inline-flex min-h-11 items-center" to="/">
-          <Wordmark />
-        </Link>
-      </div>
+      <header className="app-header">
+        <div className="app-shell flex h-14 items-center sm:h-[72px]">
+          <Link aria-label="pullOwl home" className="inline-flex min-h-11 items-center" to="/">
+            <Wordmark />
+          </Link>
+        </div>
+      </header>
 
       <div className="flex flex-1 items-center justify-center px-6 pb-16">
         <div className="w-full max-w-[420px]" data-enter>
