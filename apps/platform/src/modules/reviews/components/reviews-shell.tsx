@@ -27,7 +27,7 @@ export function ReviewsShell({ children }: { children: ReactNode }) {
             className="mx-auto flex min-h-[70svh] max-w-[460px] flex-col justify-center"
             data-enter
           >
-            <div className="rounded-xl border border-border bg-card p-6 sm:p-8">
+            <div className="app-card rounded-xl border border-border bg-card p-6 sm:p-8">
               <h1 className="text-[24px] leading-[1.15] font-medium tracking-[-0.03em]">
                 Sign in to review pull requests
               </h1>

@@ -75,7 +75,7 @@ export function AuthForm({ mode }: AuthFormProps) {
 
       <div className="flex flex-1 items-center justify-center px-6 pb-16">
         <div className="w-full max-w-[420px]" data-enter>
-          <div className="rounded-lg border border-border bg-card p-6 sm:p-8">
+          <div className="app-card rounded-lg border border-border bg-card p-6 sm:p-8">
             <h1 className="text-[26px] leading-[1.15] font-normal tracking-[-0.03em]">
               {isSignUp ? "Create your account" : "Sign in"}
             </h1>

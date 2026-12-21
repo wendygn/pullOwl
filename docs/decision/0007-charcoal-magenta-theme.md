@@ -22,8 +22,8 @@ the accent and a static glow behind the content.
 - The inverse ground is `#0D0C10`, used by the closing footer and statement band, so they stay
   darker than the page.
 - A fixed, non-interactive radial magenta glow sits behind the page content (`body::before`),
-  with matching glow accents on primary buttons, the nav edge, the hero media, panels and the
-  closing sections. Route wrappers that paint their own ground carry the same glow through
+  with matching glow accents on primary buttons, the nav edge, cards, panels, the hero media
+  and the closing sections. Route wrappers that paint their own ground carry the same glow through
   `.page-glow`. The glow is static, so reduced-motion users see the same palette.
 - Status colours stay separate from the accent and brighter for dark grounds: blocker `#FF6B6B`,
   fix `#F5B544`, nit `#A79FB3`, approve `#45D68A`. Statuses keep a text label so colour is never

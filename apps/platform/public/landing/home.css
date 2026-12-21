@@ -276,6 +276,15 @@ html:root .frame {
     0 24px 64px -36px rgb(0 0 0 / 0.85);
 }
 
+html:root .panel,
+html:root .ui-panel {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--p-glow) 16%, transparent),
+    0 1px 2px rgb(0 0 0 / 0.35),
+    0 20px 48px -28px rgb(0 0 0 / 0.85),
+    0 0 56px -22px color-mix(in oklab, var(--p-glow) 55%, transparent);
+}
+
 html:root .statement.ground-inverse {
   background-image:
     radial-gradient(58% 120% at 50% 0%, color-mix(in oklab, var(--p-glow) 22%, transparent), transparent 72%);

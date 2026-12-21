@@ -130,7 +130,7 @@ function ReviewsWorkspace({ reviewId }: { reviewId?: string | undefined }) {
       </header>
 
       <form
-        className="mt-6 rounded-xl border border-border bg-card p-4 sm:p-5"
+        className="mt-6 app-card rounded-xl border border-border bg-card p-4 sm:p-5"
         onSubmit={handleSubmit}
       >
         <label className="text-[13px] font-medium" htmlFor="pr-url">
@@ -222,7 +222,7 @@ function ReviewsWorkspace({ reviewId }: { reviewId?: string | undefined }) {
             </p>
           ) : (
             <>
-              <ul className="mt-3 overflow-hidden rounded-xl border border-border bg-card">
+              <ul className="mt-3 overflow-hidden app-card rounded-xl border border-border bg-card">
                 {sidebarReviews.map((item) => {
                   const active = item.id === review?.id;
 
@@ -316,7 +316,7 @@ function ReportArea({
 
   if (reviewLoading) {
     return (
-      <section className="grid min-h-[360px] place-items-center rounded-xl border border-border bg-card">
+      <section className="grid min-h-[360px] place-items-center app-card rounded-xl border border-border bg-card">
         <Spinner />
       </section>
     );
@@ -324,7 +324,7 @@ function ReportArea({
 
   if (reviewMissing) {
     return (
-      <section className="flex min-h-[360px] flex-col justify-center rounded-xl border border-border bg-card px-6 py-10 sm:px-8">
+      <section className="flex min-h-[360px] flex-col justify-center app-card rounded-xl border border-border bg-card px-6 py-10 sm:px-8">
         <p className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
           No report
         </p>
@@ -353,7 +353,7 @@ const emptyFacts = [
 
 function EmptyReport() {
   return (
-    <section className="flex min-h-[360px] flex-col justify-center rounded-xl border border-border bg-card px-6 py-10 sm:px-8">
+    <section className="flex min-h-[360px] flex-col justify-center app-card rounded-xl border border-border bg-card px-6 py-10 sm:px-8">
       <p className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
         No report open
       </p>

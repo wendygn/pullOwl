@@ -192,6 +192,15 @@
     radial-gradient(64% 42% at 50% 112%, color-mix(in oklab, var(--primary) 15%, transparent), transparent 72%);
 }
 
+/* Cards sit above the charcoal ground with soft depth and a faint magenta halo. */
+.app-card {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--primary) 16%, transparent),
+    0 1px 2px rgb(0 0 0 / 0.35),
+    0 20px 48px -28px rgb(0 0 0 / 0.85),
+    0 0 52px -24px color-mix(in oklab, var(--primary) 55%, transparent);
+}
+
 /* The hero enters once on load; nothing else on the page moves by itself. */
 @keyframes enter {
   from {
