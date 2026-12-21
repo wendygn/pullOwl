@@ -1,6 +1,6 @@
 # Decision record 0006: one accent colour and role-named colour tokens
 
-- Status: Accepted
+- Status: Superseded by 0007
 - Date: 2026-12-11
 
 ## Context

@@ -5,9 +5,12 @@ html:root {
   --action: var(--p-action); --action-ink: var(--p-action-ink);
   --line: color-mix(in oklab, var(--ink) 11%, transparent);
   --line-strong: color-mix(in oklab, var(--ink) 20%, transparent);
-  --fx-bg: #ffffff; --fx-surface: #f7f7f5; --fx-ink: #000000; --fx-muted: #4f4f4a;
-  --fx-accent: #d0106f; --fx-accent-ink: #ffffff;
+  --fx-bg: #1c1a21; --fx-surface: #252229; --fx-ink: #f7f4fa; --fx-muted: #a79fb3;
+  --fx-accent: #ff2e9a; --fx-accent-ink: #1b0913;
   --ui-font: var(--font-text); --ui-mono: var(--font-mono); --ui-radius: var(--r-md);
+  /* the lit ground behind mockup panels: deep plum-charcoal with a magenta corner */
+  --ground-bg: #211a24; --ground-surface: #2b2131; --ground-ink: #f7f2fa;
+  --ground-muted: #b9a9bf; --ground-accent: #ff2e9a;
 }
 
 #root { display: contents; }
@@ -15,10 +18,11 @@ html:root {
 .grid > .start-7 { inset-inline-start: auto; }
 /* pullOwl landing page: palette, fonts and the page's own CSS (inside visuals only). */
 :root {
-  --p-bg: #f7f7f5; --p-surface: #ebebe8; --p-ink: #000000; --p-muted: #666662;
-  --p-accent: #d0106f; --p-accent-ink: #ffffff; --p-action: #d0106f; --p-action-ink: #ffffff;
-  --p-inv-bg: #000000; --p-inv-surface: #010101; --p-inv-ink: #f7f7f5; --p-inv-muted: #828280;
-  --p-inv-accent: #d0106f; --p-inv-accent-ink: #ffffff; --p-inv-action: #d0106f; --p-inv-action-ink: #ffffff;
+  --p-bg: #141217; --p-surface: #1c1a21; --p-ink: #f7f4fa; --p-muted: #a79fb3;
+  --p-accent: #ff2e9a; --p-accent-ink: #1b0913; --p-action: #ff2e9a; --p-action-ink: #1b0913;
+  --p-glow: #ff2e9a;
+  --p-inv-bg: #0d0c10; --p-inv-surface: #17151c; --p-inv-ink: #f7f4fa; --p-inv-muted: #a79fb3;
+  --p-inv-accent: #ff2e9a; --p-inv-accent-ink: #1b0913; --p-inv-action: #ff2e9a; --p-inv-action-ink: #1b0913;
   --font-display: "Funnel Display", system-ui, sans-serif;
   --font-text: "Funnel Sans", system-ui, sans-serif;
   --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -28,8 +32,8 @@ html:root {
   --ly-scale: 0.98;
 }
 :root {
-  --fx-bg: #ffffff; --fx-surface: #f7f7f5; --fx-ink: #000000; --fx-muted: #666662;
-  --fx-accent: #d0106f; --fx-accent-ink: #ffffff;
+  --fx-bg: #1c1a21; --fx-surface: #252229; --fx-ink: #f7f4fa; --fx-muted: #a79fb3;
+  --fx-accent: #ff2e9a; --fx-accent-ink: #1b0913;
 }
 
 /* the hero's window fills its frame; the stage fades its last rows into the frame ground */
@@ -56,7 +60,7 @@ html:root {
  * same labels, columns, states and controls, set in the kit's UI fragment scale.
  */
 .ui {
-  --po-blocker: #b42318; --po-fix: #92400e; --po-nit: #666662; --po-approve: #067647;
+  --po-blocker: #ff6b6b; --po-fix: #f5b544; --po-nit: #a79fb3; --po-approve: #45d68a;
 }
 .po-bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px 0 14px; border-bottom: 1px solid var(--u-line); background: var(--u-fill); min-width: 0; }
 .po-bar__crumb { display: inline-flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; font-size: 13px; line-height: 16px; color: var(--u-muted); white-space: nowrap; }
@@ -165,7 +169,7 @@ html:root {
   #rules .ui-doc { width: 100%; padding-right: 0; }
 }
 
-.stage { --fx-muted: #4f4f4a; }
+.stage { --fx-muted: #a79fb3; }
 @media (max-width: 1023px) {
   #rules .grid, #agent .grid { row-gap: 48px; }
 }
@@ -222,4 +226,63 @@ html:root {
   /* the re-review panel is taller than what a short screen leaves its frame, and a frame never grows
      for its content: give it the height the three verdicts need so the section grows instead */
   #rereview .frame { min-height: 460px; }
+}
+
+/* ---------------------------------------------------------------- charcoal theme + magenta glow */
+/* A fixed magenta light sits behind the whole charcoal page, never over its words. */
+html:root body {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--p-bg);
+}
+
+html:root body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(58% 44% at 50% -6%, color-mix(in oklab, var(--p-glow) 28%, transparent), transparent 72%),
+    radial-gradient(40% 34% at 104% 14%, color-mix(in oklab, var(--p-glow) 13%, transparent), transparent 72%),
+    radial-gradient(44% 38% at -6% 56%, color-mix(in oklab, var(--p-glow) 12%, transparent), transparent 72%),
+    radial-gradient(64% 42% at 50% 112%, color-mix(in oklab, var(--p-glow) 18%, transparent), transparent 72%);
+}
+
+html:root .nav {
+  border-bottom-color: color-mix(in oklab, var(--p-glow) 26%, transparent);
+  box-shadow: 0 10px 44px -30px color-mix(in oklab, var(--p-glow) 70%, transparent);
+}
+
+html:root .btn--primary {
+  box-shadow: 0 0 26px -8px color-mix(in oklab, var(--p-glow) 70%, transparent);
+}
+
+html:root .mark {
+  filter: drop-shadow(0 0 8px color-mix(in oklab, var(--p-glow) 55%, transparent));
+}
+
+html:root .hero__media {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--p-glow) 20%, transparent),
+    0 0 90px -24px color-mix(in oklab, var(--p-glow) 55%, transparent);
+}
+
+html:root .app.ui,
+html:root .frame {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--p-glow) 16%, transparent),
+    0 0 90px -30px color-mix(in oklab, var(--p-glow) 55%, transparent),
+    0 24px 64px -36px rgb(0 0 0 / 0.85);
+}
+
+html:root .statement.ground-inverse {
+  background-image:
+    radial-gradient(58% 120% at 50% 0%, color-mix(in oklab, var(--p-glow) 22%, transparent), transparent 72%);
+}
+
+html:root .footer.closing {
+  border-top: 1px solid color-mix(in oklab, var(--p-glow) 22%, transparent);
+  background-image:
+    radial-gradient(52% 70% at 50% 0%, color-mix(in oklab, var(--p-glow) 18%, transparent), transparent 72%);
 }
