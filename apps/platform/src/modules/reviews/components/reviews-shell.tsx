@@ -19,7 +19,7 @@ export function ReviewsShell({ children }: { children: ReactNode }) {
 
   if (!session) {
     return (
-      <div className="min-h-svh bg-background">
+      <div className="page-glow min-h-svh bg-background">
         <SkipLink />
         <AppHeader />
         <main className="app-shell" id="main">
@@ -64,7 +64,7 @@ export function ReviewsShell({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="min-h-svh bg-background">
+    <div className="page-glow min-h-svh bg-background">
       <SkipLink />
       <AppHeader email={session.user.email} onSignOut={handleSignOut} />
       <main className="app-shell py-10" id="main">

@@ -60,7 +60,7 @@ export function AuthForm({ mode }: AuthFormProps) {
   }
 
   return (
-    <main className="flex min-h-svh flex-col bg-background" id="main">
+    <main className="page-glow flex min-h-svh flex-col bg-background" id="main">
       <a
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:border focus:border-border focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:shadow-sm"
         href="#main"

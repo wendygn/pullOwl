@@ -173,6 +173,25 @@
   }
 }
 
+/* Route wrappers paint their own ground, so they carry the same fixed magenta glow as the page. */
+.page-glow {
+  position: relative;
+  isolation: isolate;
+}
+
+.page-glow::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(58% 44% at 50% -6%, color-mix(in oklab, var(--primary) 26%, transparent), transparent 72%),
+    radial-gradient(40% 34% at 104% 14%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 72%),
+    radial-gradient(44% 38% at -6% 58%, color-mix(in oklab, var(--primary) 11%, transparent), transparent 72%),
+    radial-gradient(64% 42% at 50% 112%, color-mix(in oklab, var(--primary) 15%, transparent), transparent 72%);
+}
+
 /* The hero enters once on load; nothing else on the page moves by itself. */
 @keyframes enter {
   from {
