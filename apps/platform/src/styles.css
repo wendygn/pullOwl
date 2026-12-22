@@ -9,61 +9,61 @@
 @source "../../../packages/ui/src/components/ui/spinner.tsx";
 
 /*
- * The workspace and auth pages share the landing page's colour and type system.
- * Keep these tokens aligned with public/landing/home.css: warm neutral grounds,
- * black ink, and #D0106F as the only decorative accent. Severity colours below
- * remain reserved for review outcomes.
+ * The workspace and auth pages share the landing page's charcoal and magenta theme.
+ * Keep these tokens aligned with public/landing/home.css: charcoal grounds, off-white
+ * ink, #FF2E9A as the accent and its soft glow, and darker text on filled magenta
+ * controls. Severity colours below stay reserved for review outcomes.
  */
 :root {
   --radius: 0.5rem;
   --font-display: "Funnel Display", system-ui, sans-serif;
 
-  --neutral-50: #f7f7f5;
-  --neutral-100: #ebebe8;
-  --neutral-200: #dcdcda;
-  --neutral-300: #c4c4c0;
-  --neutral-400: #a1a19c;
-  --neutral-500: #666662;
-  --neutral-600: #565652;
-  --neutral-700: #3f3f3b;
-  --neutral-800: #292927;
-  --neutral-900: #000000;
-  --neutral-950: #000000;
+  --charcoal-50: #f7f4fa;
+  --charcoal-100: #d8d3df;
+  --charcoal-200: #b8b1c2;
+  --charcoal-300: #918a9d;
+  --charcoal-400: #6e6779;
+  --charcoal-500: #4a4554;
+  --charcoal-600: #322f3a;
+  --charcoal-700: #252229;
+  --charcoal-800: #1c1a21;
+  --charcoal-900: #141217;
+  --charcoal-950: #0d0c10;
 
-  --background: var(--neutral-50);
-  --foreground: var(--neutral-900);
-  --card: #ffffff;
-  --card-foreground: var(--neutral-900);
-  --popover: #ffffff;
-  --popover-foreground: var(--neutral-900);
-  --primary: #d0106f;
-  --primary-hover: #b60e60;
-  --primary-active: #9c0b53;
-  --primary-tint: color-mix(in oklab, var(--primary) 13%, var(--background));
-  --primary-foreground: #ffffff;
-  --secondary: var(--neutral-100);
-  --secondary-foreground: var(--neutral-900);
-  --muted: var(--neutral-100);
-  --muted-foreground: var(--neutral-500);
-  --body-muted: #4f4f4a;
-  --accent: var(--neutral-100);
-  --accent-foreground: var(--neutral-900);
-  --destructive: #b42318;
-  --destructive-tint: #fef3f2;
-  --border: var(--neutral-200);
-  --input: var(--neutral-300);
+  --background: var(--charcoal-900);
+  --foreground: var(--charcoal-50);
+  --card: var(--charcoal-800);
+  --card-foreground: var(--charcoal-50);
+  --popover: var(--charcoal-800);
+  --popover-foreground: var(--charcoal-50);
+  --primary: #ff2e9a;
+  --primary-hover: #ff4fae;
+  --primary-active: #f01887;
+  --primary-tint: color-mix(in oklab, var(--primary) 18%, var(--background));
+  --primary-foreground: #1b0913;
+  --secondary: var(--charcoal-700);
+  --secondary-foreground: var(--charcoal-50);
+  --muted: var(--charcoal-700);
+  --muted-foreground: var(--charcoal-200);
+  --body-muted: var(--charcoal-100);
+  --accent: var(--charcoal-700);
+  --accent-foreground: var(--charcoal-50);
+  --destructive: #ff6b6b;
+  --destructive-tint: color-mix(in oklab, var(--destructive) 14%, var(--background));
+  --border: var(--charcoal-600);
+  --input: #45404f;
   --ring: var(--primary);
 
-  /* Ink is for large dark fields, not for body text. */
-  --ink: var(--neutral-950);
-  --on-ink: var(--neutral-50);
-  --on-ink-muted: #828280;
+  /* Ink marks the inverse ground, not body text. */
+  --ink: var(--charcoal-50);
+  --on-ink: var(--charcoal-900);
+  --on-ink-muted: var(--charcoal-300);
 
   /* Severities are status colours, never decoration. */
-  --severity-blocker: #b42318;
-  --severity-fix: #92400e;
-  --severity-nit: var(--neutral-600);
-  --severity-approve: #067647;
+  --severity-blocker: #ff6b6b;
+  --severity-fix: #f5b544;
+  --severity-nit: #a79fb3;
+  --severity-approve: #45d68a;
 }
 
 @theme inline {
@@ -87,7 +87,7 @@
 
 @layer base {
   html {
-    color-scheme: light;
+    color-scheme: dark;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-padding-top: 5rem;
@@ -106,6 +106,33 @@
 
   body {
     @apply bg-background font-sans text-foreground;
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* A static magenta glow behind the page; content stays readable on the charcoal ground. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        60% 42% at 50% -8%,
+        color-mix(in oklab, var(--primary) 24%, transparent),
+        transparent 72%
+      ),
+      radial-gradient(
+        36% 32% at 102% 8%,
+        color-mix(in oklab, var(--primary) 11%, transparent),
+        transparent 72%
+      ),
+      radial-gradient(
+        42% 36% at -4% 88%,
+        color-mix(in oklab, var(--primary) 10%, transparent),
+        transparent 72%
+      );
   }
 
   h1,
@@ -144,6 +171,42 @@
   .app-shell {
     width: min(calc(100% - 10rem), 80rem);
   }
+}
+
+/* Route wrappers paint their own ground, so they carry the same fixed magenta glow as the page. */
+.page-glow {
+  position: relative;
+  isolation: isolate;
+}
+
+.page-glow::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(58% 44% at 50% -6%, color-mix(in oklab, var(--primary) 26%, transparent), transparent 72%),
+    radial-gradient(40% 34% at 104% 14%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 72%),
+    radial-gradient(44% 38% at -6% 58%, color-mix(in oklab, var(--primary) 11%, transparent), transparent 72%),
+    radial-gradient(64% 42% at 50% 112%, color-mix(in oklab, var(--primary) 15%, transparent), transparent 72%);
+}
+
+/* The top bar carries a thin magenta light over its charcoal surface. */
+.app-header {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(70% 190% at 50% 0%, color-mix(in oklab, var(--primary) 13%, transparent), transparent 72%);
+  box-shadow: 0 12px 40px -30px color-mix(in oklab, var(--primary) 70%, transparent);
+}
+
+/* Cards sit above the charcoal ground with soft depth and a faint magenta halo. */
+.app-card {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--primary) 16%, transparent),
+    0 1px 2px rgb(0 0 0 / 0.35),
+    0 20px 48px -28px rgb(0 0 0 / 0.85),
+    0 0 52px -24px color-mix(in oklab, var(--primary) 55%, transparent);
 }
 
 /* The hero enters once on load; nothing else on the page moves by itself. */

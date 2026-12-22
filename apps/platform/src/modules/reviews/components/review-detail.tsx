@@ -137,7 +137,7 @@ function DetailBody({
 
   if (loading) {
     return (
-      <section className="grid min-h-[360px] place-items-center rounded-xl border border-border bg-card">
+      <section className="grid min-h-[360px] place-items-center app-card rounded-xl border border-border bg-card">
         <Spinner />
       </section>
     );
@@ -145,7 +145,7 @@ function DetailBody({
 
   if (missing) {
     return (
-      <section className="flex min-h-[360px] flex-col justify-center rounded-xl border border-border bg-card px-6 py-10 sm:px-8">
+      <section className="flex min-h-[360px] flex-col justify-center app-card rounded-xl border border-border bg-card px-6 py-10 sm:px-8">
         <p className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
           No report
         </p>

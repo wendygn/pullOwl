@@ -19,7 +19,7 @@ export function ReviewsShell({ children }: { children: ReactNode }) {
 
   if (!session) {
     return (
-      <div className="min-h-svh bg-background">
+      <div className="page-glow min-h-svh bg-background">
         <SkipLink />
         <AppHeader />
         <main className="app-shell" id="main">
@@ -27,7 +27,7 @@ export function ReviewsShell({ children }: { children: ReactNode }) {
             className="mx-auto flex min-h-[70svh] max-w-[460px] flex-col justify-center"
             data-enter
           >
-            <div className="rounded-xl border border-border bg-card p-6 sm:p-8">
+            <div className="app-card rounded-xl border border-border bg-card p-6 sm:p-8">
               <h1 className="text-[24px] leading-[1.15] font-medium tracking-[-0.03em]">
                 Sign in to review pull requests
               </h1>
@@ -64,7 +64,7 @@ export function ReviewsShell({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="min-h-svh bg-background">
+    <div className="page-glow min-h-svh bg-background">
       <SkipLink />
       <AppHeader email={session.user.email} onSignOut={handleSignOut} />
       <main className="app-shell py-10" id="main">
@@ -87,7 +87,7 @@ function SkipLink() {
 
 function AppHeader({ email, onSignOut }: { email?: string | undefined; onSignOut?: () => void }) {
   return (
-    <header className="border-b border-border bg-background">
+    <header className="app-header border-b border-border bg-background">
       <div className="app-shell flex h-14 items-center justify-between gap-4 sm:h-[72px]">
         <Link aria-label="pullOwl home" className="inline-flex min-h-11 items-center" to="/">
           <Wordmark />

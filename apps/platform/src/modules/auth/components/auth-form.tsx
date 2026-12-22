@@ -60,22 +60,24 @@ export function AuthForm({ mode }: AuthFormProps) {
   }
 
   return (
-    <main className="flex min-h-svh flex-col bg-background" id="main">
+    <main className="page-glow flex min-h-svh flex-col bg-background" id="main">
       <a
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:border focus:border-border focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:shadow-sm"
         href="#main"
       >
         Skip to content
       </a>
-      <div className="app-shell flex h-14 items-center sm:h-[72px]">
-        <Link aria-label="pullOwl home" className="inline-flex min-h-11 items-center" to="/">
-          <Wordmark />
-        </Link>
-      </div>
+      <header className="app-header">
+        <div className="app-shell flex h-14 items-center sm:h-[72px]">
+          <Link aria-label="pullOwl home" className="inline-flex min-h-11 items-center" to="/">
+            <Wordmark />
+          </Link>
+        </div>
+      </header>
 
       <div className="flex flex-1 items-center justify-center px-6 pb-16">
         <div className="w-full max-w-[420px]" data-enter>
-          <div className="rounded-lg border border-border bg-card p-6 sm:p-8">
+          <div className="app-card rounded-lg border border-border bg-card p-6 sm:p-8">
             <h1 className="text-[26px] leading-[1.15] font-normal tracking-[-0.03em]">
               {isSignUp ? "Create your account" : "Sign in"}
             </h1>

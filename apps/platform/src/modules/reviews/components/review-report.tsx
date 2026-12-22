@@ -47,7 +47,7 @@ export function ReviewReport({
     review.headSha !== null || review.previousReviewId !== null || Boolean(review.nextReviewId);
 
   return (
-    <article className="overflow-hidden rounded-xl border border-border bg-card">
+    <article className="overflow-hidden app-card rounded-xl border border-border bg-card">
       <header className="flex flex-wrap items-start justify-between gap-3 border-b border-border px-5 py-4 sm:px-6">
         <div>
           <p className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
